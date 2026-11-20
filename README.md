@@ -96,16 +96,18 @@ La estructura de trabajo conserva las carpetas de código y el nombre de la memo
 ```text
 ├── G02-P3.pdf                 # Memoria técnica final (pendiente de elaborar)
 ├── G02-P3_code/               # Código reutilizable; se implementará por fases
-│   ├── movilidad/             # Limpieza, análisis espacial y patrones de uso
-│   ├── consumo/               # Consumo energético por viaje
-│   └── estaciones/            # Operación, recarga, generación FV y almacenamiento
+│   ├── 1_movilidad/           # Limpieza, análisis espacial y patrones de uso
+│   ├── 2_consumo/             # Consumo energético por viaje
+│   └── 3_estaciones/          # Operación, recarga, generación FV y almacenamiento
 ├── notebooks/
-│   └── 01_exploracion_calidad.ipynb  # Punto de partida del análisis
+│   └── 01_eda_movilidad.ipynb # EDA de movilidad: limpieza, demanda, flota, mapas y rejilla
 ├── data/
 │   ├── raw/                   # Datos originales; no se sobrescriben
 │   │   └── rome_u_journeys.csv
 │   ├── processed/             # Datos validados y derivados del procesamiento
-│   └── external/              # PVWatts y otras fuentes externas, si se utilizan
+│   └── external/              # Fuentes externas (OpenStreetMap, PVWatts...) y mapas generados
+│       ├── metro_roma.csv     # Estaciones de metro de Roma (líneas A, B/B1 y C; OpenStreetMap)
+│       └── mapas/             # Mapas interactivos (HTML) que genera el notebook de EDA
 ├── results/
 │   ├── figures/               # Gráficas y mapas
 │   └── tables/                # Tablas de resultados y auditoría
@@ -117,7 +119,7 @@ La estructura de trabajo conserva las carpetas de código y el nombre de la memo
 
 ## Reproducibilidad
 
-El objetivo es poder regenerar las métricas, tablas y gráficas de la memoria (`G02-P3.pdf`). Actualmente está preparada la estructura y el notebook inicial; el procesamiento y la simulación se implementarán progresivamente.
+El objetivo es poder regenerar las métricas, tablas y gráficas de la memoria (`G02-P3.pdf`). Actualmente están preparadas la estructura y el notebook de EDA de movilidad; el procesamiento y la simulación se implementarán progresivamente.
 
 1. **Clonar el repositorio:**
    ```bash
@@ -131,8 +133,8 @@ El objetivo es poder regenerar las métricas, tablas y gráficas de la memoria (
    python -m pip install -r requirements.txt
    ```
    Para ejecutar el notebook, utilizar un editor o una instalación de Jupyter con un kernel de Python que tenga estas dependencias. Si el editor solicita `ipykernel`, instalarlo en ese entorno.
-3. **Preparar los datos:** El CSV original está en `data/raw/rome_u_journeys.csv`. Las futuras exportaciones de PVWatts se guardarán en `data/external/`. Los archivos originales se conservan sin modificaciones.
-4. **Comenzar la exploración:** Abrir `notebooks/01_exploracion_calidad.ipynb` y ejecutar sus celdas en orden. Incluye la carga inicial y el inventario de datos, junto con las comprobaciones pendientes de desarrollar.
+3. **Preparar los datos:** El CSV original está en `data/raw/rome_u_journeys.csv` y las estaciones de metro en `data/external/metro_roma.csv`. Las futuras exportaciones de PVWatts se guardarán también en `data/external/`. Los archivos originales se conservan sin modificaciones.
+4. **Ejecutar el EDA:** Abrir `notebooks/01_eda_movilidad.ipynb` y ejecutar sus celdas en orden. El notebook localiza la raíz del repositorio por sí mismo, así que funciona tanto desde la raíz como desde `notebooks/`. Incluye la limpieza y validación de los viajes, la demanda diaria y horaria, el uso de la flota, los mapas de orígenes y destinos, la agregación en rejilla y una primera matriz origen-destino. Con `GUARDAR_HTML = True`, cada mapa se guarda además en `data/external/mapas/` para abrirlo a pantalla completa en el navegador.
 5. **Desarrollar por fases:** *Exploración y limpieza $\rightarrow$ Análisis de movilidad y propuesta de estaciones $\rightarrow$ Consumo $\rightarrow$ Operación y recarga $\rightarrow$ Dimensionamiento FV y baterías*. Las transformaciones aprobadas pasarán a `G02-P3_code/`; el punto de entrada del pipeline se añadirá cuando exista procesamiento ejecutable.
 
 ### Primer bloque: exploración y limpieza
@@ -145,7 +147,7 @@ El notebook seguirá la secuencia **pregunta → comprobación → resultado →
 4. Revisar coordenadas y continuidad temporal y espacial por patinete.
 5. Estudiar distribuciones y casos extremos antes de decidir filtros.
 6. Documentar cada regla de limpieza y sus efectos sobre el número de viajes, patinetes, distancia y cobertura temporal/espacial.
-7. Implementar las reglas justificadas en `G02-P3_code/movilidad/` y generar el conjunto validado en `data/processed/` con su informe de auditoría.
+7. Implementar las reglas justificadas en `G02-P3_code/1_movilidad/` y generar el conjunto validado en `data/processed/` con su informe de auditoría.
 
 Un valor extremo o una discontinuidad espacial se investigarán antes de excluir registros. El CSV contiene viajes y sus extremos, sin rutas GPS completas, estaciones, niveles de batería ni identificadores de usuarios. La concentración de viajes representa uso observado; para estudiar densidad de población residente se necesitaría una fuente externa.
 
