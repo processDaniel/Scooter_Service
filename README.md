@@ -26,7 +26,9 @@ Este repositorio contiene el desarrollo técnico, análisis de datos y código d
 
 Una empresa de movilidad sostenible planea desplegar un servicio compartido de **Vehículos de Movilidad Personal (VMP)** eléctricos en la ciudad de **Roma**. Por normativa municipal, los patinetes deben permanecer **anclados a una estación de recarga** siempre que no se encuentren en uso.
 
-Para dimensionar adecuadamente la infraestructura antes del despliegue comercial, la empresa ejecutó una **prueba piloto de 30 días**, cediendo gratuitamente una flota finita de patinetes a los usuarios y registrando de forma exhaustiva las variables de movilidad y trayectoria. El reto consiste en utilizar estos datos reales para analizar los patrones de uso, estimar el consumo energético y dimensionar estaciones de recarga autónomas basadas en energía solar fotovoltaica y almacenamiento en baterías.
+Para dimensionar adecuadamente la infraestructura antes del despliegue comercial, la empresa ejecutó una **prueba piloto de aproximadamente un mes**, cediendo gratuitamente una flota finita de patinetes a los usuarios y registrando las variables de movilidad disponibles. El periodo de estudio será el que abarque el CSV; los registros actuales corresponden al **1–28 de febrero de 2021**. El reto consiste en utilizar estos datos reales para analizar los patrones de uso, estimar el consumo energético y dimensionar estaciones de recarga autónomas basadas en energía solar fotovoltaica y almacenamiento en baterías.
+
+Las **ubicaciones y capacidades de las estaciones se propondrán después del análisis de movilidad**. La autonomía se entiende como el funcionamiento del servicio sin intervenciones manuales rutinarias, incluida la recarga manual de patinetes. El análisis deberá evaluar también los desequilibrios de vehículos entre estaciones: cubrir el consumo eléctrico no basta para demostrar la autonomía operativa. Los parámetros que no estén especificados se justificarán mediante fuentes, resultados del análisis e hipótesis explícitas.
 
 ---
 
@@ -52,12 +54,18 @@ El estudio se divide en tres bloques analíticos fundamentales:
 ## Especificaciones Técnicas y Datos
 
 ### 1. Datos de Movilidad
-Los registros capturados durante los 30 días de la prueba piloto contienen los siguientes campos por trayecto:
-* `ID del patinete`: Identificador único del VMP.
-* `Origen`: Marca de tiempo (`timestamp`), latitud y longitud de inicio del viaje.
-* `Destino`: Marca de tiempo (`timestamp`), latitud y longitud de finalización del viaje.
-* `Métricas agregadas`: Distancia total recorrida, duración del trayecto y velocidad.
-* `Trayectoria detallada`: Secuencia temporal de marcas de tiempo y coordenadas GPS (latitud/longitud) muestreadas con una resolución de **10 segundos**.
+Los registros disponibles de la prueba piloto contienen los siguientes campos por trayecto:
+* `idS`: identificador del patinete.
+* `tsO`: marca de tiempo del origen.
+* `tsD`: marca de tiempo del destino.
+* `price`: precio del viaje.
+* `tt`: tiempo de recorrido.
+* `dis`: distancia en metros.
+* `vel`: velocidad en km/h.
+* `lonO`: longitud del origen.
+* `latO`: latitud del origen.
+* `lonD`: longitud del destino.
+* `latD`: latitud del destino
 
 ### 2. Especificaciones del VMP (Consumo)
 El modelo de patinete utilizado como referencia para el modelado físico y energético es el **Lime Gen 3.0**:
@@ -83,31 +91,62 @@ Para el cálculo del recurso solar y dimensionamiento de las instalaciones fotov
 
 ## Estructura del Repositorio y Entregables
 
-De acuerdo con las directrices de entrega del proyecto (donde `ZZ` corresponde al identificador numérico del grupo):
+La estructura de trabajo conserva las carpetas de código y el nombre de la memoria previstos para la entrega:
 
 ```text
-├── GZZ-P3.pdf                 # Memoria técnica concisa con metodología, análisis y resultados
-├── GZZ-P3_code/               # Código fuente desarrollado para el procesamiento y simulación
-│   ├── movilidad/             # Scripts de limpieza, análisis espacial y patrones de uso
-│   ├── consumo/               # Modelos físicos/energéticos y cálculo de consumo por viaje
-│   ├── estaciones/            # Simulación de demanda, dimensionamiento FV y baterías
-│   └── main.*                 # Punto de entrada principal para reproducir resultados
-├── data/                      # Datasets de movilidad (30 días) y perfiles horarios de PVWatts
-└── README.md                  # Documentación general del proyecto
+├── G02-P3.pdf                 # Memoria técnica final (pendiente de elaborar)
+├── G02-P3_code/               # Código reutilizable; se implementará por fases
+│   ├── movilidad/             # Limpieza, análisis espacial y patrones de uso
+│   ├── consumo/               # Consumo energético por viaje
+│   └── estaciones/            # Operación, recarga, generación FV y almacenamiento
+├── notebooks/
+│   └── 01_exploracion_calidad.ipynb  # Punto de partida del análisis
+├── data/
+│   ├── raw/                   # Datos originales; no se sobrescriben
+│   │   └── rome_u_journeys.csv
+│   ├── processed/             # Datos validados y derivados del procesamiento
+│   └── external/              # PVWatts y otras fuentes externas, si se utilizan
+├── results/
+│   ├── figures/               # Gráficas y mapas
+│   └── tables/                # Tablas de resultados y auditoría
+├── requirements.txt           # Dependencias de la fase actual
+└── README.md
 ```
 
 ---
 
 ## Reproducibilidad
 
-El código contenido en la carpeta `GZZ-P3_code/` está diseñado para garantizar la **reproducción exacta** de todas las métricas, tablas y gráficas presentadas en la memoria (`GZZ-P3.pdf`):
+El objetivo es poder regenerar las métricas, tablas y gráficas de la memoria (`G02-P3.pdf`). Actualmente está preparada la estructura y el notebook inicial; el procesamiento y la simulación se implementarán progresivamente.
 
 1. **Clonar el repositorio:**
    ```bash
    git clone <URL_DEL_REPOSITORIO>
    cd <NOMBRE_DEL_REPOSITORIO>
    ```
-2. **Preparar los datos:** Asegurarse de que los ficheros de trayectorias de Roma y las exportaciones horarias de *NREL PVWatts* se encuentran en el directorio de datos esperado por los scripts.
-3. **Ejecutar el pipeline:** Ejecutar los scripts dentro de `GZZ-P3_code/` siguiendo el orden lógico: *Procesamiento de Movilidad $\rightarrow$ Cálculo de Consumo $\rightarrow$ Simulación y Dimensionamiento de Estaciones*.
+2. **Preparar el entorno:** Crear y activar un entorno virtual de Python (la carga inicial se ha comprobado con Python 3.13) e instalar las dependencias:
+   ```bash
+   python -m venv .venv
+   . .venv/bin/activate
+   python -m pip install -r requirements.txt
+   ```
+   Para ejecutar el notebook, utilizar un editor o una instalación de Jupyter con un kernel de Python que tenga estas dependencias. Si el editor solicita `ipykernel`, instalarlo en ese entorno.
+3. **Preparar los datos:** El CSV original está en `data/raw/rome_u_journeys.csv`. Las futuras exportaciones de PVWatts se guardarán en `data/external/`. Los archivos originales se conservan sin modificaciones.
+4. **Comenzar la exploración:** Abrir `notebooks/01_exploracion_calidad.ipynb` y ejecutar sus celdas en orden. Incluye la carga inicial y el inventario de datos, junto con las comprobaciones pendientes de desarrollar.
+5. **Desarrollar por fases:** *Exploración y limpieza $\rightarrow$ Análisis de movilidad y propuesta de estaciones $\rightarrow$ Consumo $\rightarrow$ Operación y recarga $\rightarrow$ Dimensionamiento FV y baterías*. Las transformaciones aprobadas pasarán a `G02-P3_code/`; el punto de entrada del pipeline se añadirá cuando exista procesamiento ejecutable.
+
+### Primer bloque: exploración y limpieza
+
+El notebook seguirá la secuencia **pregunta → comprobación → resultado → decisión y justificación**:
+
+1. Inventariar columnas, unidades, fechas, viajes y patinetes.
+2. Detectar ausentes, errores de conversión y duplicados.
+3. Revisar distancias, duraciones, velocidades y coherencia entre `tt`, `dis`, `vel` y las marcas de tiempo.
+4. Revisar coordenadas y continuidad temporal y espacial por patinete.
+5. Estudiar distribuciones y casos extremos antes de decidir filtros.
+6. Documentar cada regla de limpieza y sus efectos sobre el número de viajes, patinetes, distancia y cobertura temporal/espacial.
+7. Implementar las reglas justificadas en `G02-P3_code/movilidad/` y generar el conjunto validado en `data/processed/` con su informe de auditoría.
+
+Un valor extremo o una discontinuidad espacial se investigarán antes de excluir registros. El CSV contiene viajes y sus extremos, sin rutas GPS completas, estaciones, niveles de batería ni identificadores de usuarios. La concentración de viajes representa uso observado; para estudiar densidad de población residente se necesitaría una fuente externa.
 
 ---

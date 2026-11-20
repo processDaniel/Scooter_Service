@@ -1,0 +1,2 @@
+# Dependencia inicial para la exploración; ampliar cuando el análisis lo requiera.
+pandas==3.0.6
