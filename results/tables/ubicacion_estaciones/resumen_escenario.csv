@@ -1,0 +1,11 @@
+metrica,valor
+umbral_nodos_periodo,1000.0
+estaciones,179.0
+nodos,47104.0
+nodos_medianos_por_estacion,203.0
+area_min_m2,46.90994069191311
+area_max_m2,5521235.187567123
+distancia_mediana_m,177.44454175860244
+distancia_p95_m,547.2151453918315
+distancia_max_m,2153.2232457756563
+cobertura_asignada_hasta_300m_pct,73.35470448369566

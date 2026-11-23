@@ -96,21 +96,27 @@ La estructura de trabajo conserva las carpetas de código y el nombre de la memo
 ```text
 ├── G02-P3.pdf                 # Memoria técnica final (pendiente de elaborar)
 ├── G02-P3_code/               # Código reutilizable; se implementará por fases
-│   ├── 1_movilidad/           # Limpieza, análisis espacial y patrones de uso
+│   ├── 1_movilidad/
+│   │   ├── 02_ubicacion_estaciones.ipynb # Propuesta mediante hexágonos adaptativos
+│   │   ├── hexagonos.py       # Agregación H3, nodos y asignación de estaciones
+│   │   └── test_hexagonos.py  # Comprobaciones del algoritmo espacial
 │   ├── 2_consumo/             # Consumo energético por viaje
 │   └── 3_estaciones/          # Operación, recarga, generación FV y almacenamiento
 ├── notebooks/
-│   └── 01_eda_movilidad.ipynb # EDA de movilidad: limpieza, demanda, flota, mapas y rejilla
+│   └── 01_eda_movilidad.ipynb # EDA: limpieza, demanda, flota y malla hexagonal fija
 ├── data/
 │   ├── raw/                   # Datos originales; no se sobrescriben
 │   │   └── rome_u_journeys.csv
-│   ├── processed/             # Datos validados y derivados del procesamiento
+│   ├── processed/
+│   │   ├── viajes_validos.csv # Exportado por el EDA; conserva el identificador del viaje
+│   │   └── viajes_validos.json # Filtros y huellas SHA-256 de procedencia
 │   └── external/              # Fuentes externas (OpenStreetMap, PVWatts...) y mapas generados
 │       ├── metro_roma.csv     # Estaciones de metro de Roma (líneas A, B/B1 y C; OpenStreetMap)
 │       └── mapas/             # Mapas interactivos (HTML) que genera el notebook de EDA
 ├── results/
-│   ├── figures/               # Gráficas y mapas
-│   └── tables/                # Tablas de resultados y auditoría
+│   ├── figures/ubicacion_estaciones/ # Tamaños, acceso y sensibilidad al umbral
+│   ├── tables/ubicacion_estaciones/  # Estaciones, asignaciones, flujos y geometrías
+│   └── maps/                  # Mapa interactivo de las estaciones propuestas
 ├── requirements.txt           # Dependencias de la fase actual
 └── README.md
 ```
@@ -119,7 +125,7 @@ La estructura de trabajo conserva las carpetas de código y el nombre de la memo
 
 ## Reproducibilidad
 
-El objetivo es poder regenerar las métricas, tablas y gráficas de la memoria (`G02-P3.pdf`). Actualmente están preparadas la estructura y el notebook de EDA de movilidad; el procesamiento y la simulación se implementarán progresivamente.
+El objetivo es poder regenerar las métricas, tablas y gráficas de la memoria (`G02-P3.pdf`). Actualmente están implementados el EDA y la propuesta de estaciones mediante hexágonos adaptativos; el consumo, la operación y el dimensionamiento energético se desarrollarán después.
 
 1. **Clonar el repositorio:**
    ```bash
@@ -134,8 +140,23 @@ El objetivo es poder regenerar las métricas, tablas y gráficas de la memoria (
    ```
    Para ejecutar el notebook, utilizar un editor o una instalación de Jupyter con un kernel de Python que tenga estas dependencias. Si el editor solicita `ipykernel`, instalarlo en ese entorno.
 3. **Preparar los datos:** El CSV original está en `data/raw/rome_u_journeys.csv` y las estaciones de metro en `data/external/metro_roma.csv`. Las futuras exportaciones de PVWatts se guardarán también en `data/external/`. Los archivos originales se conservan sin modificaciones.
-4. **Ejecutar el EDA:** Abrir `notebooks/01_eda_movilidad.ipynb` y ejecutar sus celdas en orden. El notebook localiza la raíz del repositorio por sí mismo, así que funciona tanto desde la raíz como desde `notebooks/`. Incluye la limpieza y validación de los viajes, la demanda diaria y horaria, el uso de la flota, los mapas de orígenes y destinos, la agregación en rejilla y una primera matriz origen-destino. Con `GUARDAR_HTML = True`, cada mapa se guarda además en `data/external/mapas/` para abrirlo a pantalla completa en el navegador.
-5. **Desarrollar por fases:** *Exploración y limpieza $\rightarrow$ Análisis de movilidad y propuesta de estaciones $\rightarrow$ Consumo $\rightarrow$ Operación y recarga $\rightarrow$ Dimensionamiento FV y baterías*. Las transformaciones aprobadas pasarán a `G02-P3_code/`; el punto de entrada del pipeline se añadirá cuando exista procesamiento ejecutable.
+4. **Ejecutar el EDA:** Abrir `notebooks/01_eda_movilidad.ipynb` y ejecutar sus celdas en orden. El notebook localiza la raíz del repositorio por sí mismo, así que funciona tanto desde la raíz como desde `notebooks/`. Incluye limpieza, demanda, uso de la flota, mapas y una malla H3 de resolución fija (`HEX_RESOLUCION`). La limpieza exporta los viajes validados y su procedencia a `data/processed/`. Con `GUARDAR_HTML = True`, sus mapas se guardan en `data/external/mapas/`.
+5. **Proponer estaciones:** Abrir `G02-P3_code/1_movilidad/02_ubicacion_estaciones.ipynb` y ejecutar en orden. Verifica la procedencia de los viajes del EDA, construye los nodos y genera hexágonos de tamaños variables, una estación candidata por grupo, métricas de acceso, comparación de umbrales y flujos O-D entre estaciones. Funciona también al ejecutarlo desde su propia carpeta. Con `GUARDAR_RESULTADOS = True`, guarda tablas y geometrías en `results/tables/ubicacion_estaciones/`, figuras en `results/figures/ubicacion_estaciones/` y el mapa `results/maps/estaciones_hexagonos_adaptativos.html`.
+6. **Desarrollar las fases siguientes:** *Consumo $\rightarrow$ Operación y recarga $\rightarrow$ Dimensionamiento FV y baterías*. El número de nodos por grupo no determina la capacidad de anclajes ni el inventario simultáneo de patinetes.
+
+### Configuración de los hexágonos adaptativos
+
+Cada origen y cada destino cuenta como **un nodo de actividad de peso 1**, incluidas sus repeticiones. `NODOS_POR_ESTACION` es el máximo objetivo de nodos acumulados durante el periodo, no el número de patinetes distintos. El valor inicial de 250 nodos es un escenario exploratorio que debe justificarse con el análisis de sensibilidad.
+
+Se subdividen las celdas que superan el umbral; si todos los nodos caben en un solo hijo, se reduce su tamaño para ajustarlo al grupo. `RES_MIN` y `RES_MAX` delimitan los tamaños permitidos. Cada hoja ocupada recibe una estación candidata en el nodo observado más cercano al centroide de su actividad. Se conservan los grupos con menos nodos que el objetivo y se señalan los que aún lo superan al alcanzar el tamaño mínimo; no se exige exactamente el mismo número de nodos en todos los hexágonos.
+
+La antigua cuadrícula utilizaba **250 m de lado, equivalentes a 62.500 m²**. Ahora las áreas se calculan por celda y los mapas adaptativos muestran densidad por km². La jerarquía H3 asegura una asignación lógica única, pero los contornos de resoluciones distintas no encajan geométricamente de forma exacta; el notebook cuantifica los nodos que quedan fuera del contorno nominal. Véase la [documentación de H3](https://h3geo.org/docs/).
+
+Comprobaciones sintéticas del algoritmo, incluyendo grupos de 10 nodos con distinta concentración, conservación de nodos y excesos en coordenadas coincidentes:
+
+```bash
+python -m unittest discover -s G02-P3_code/1_movilidad -p 'test_*.py' -v
+```
 
 ### Primer bloque: exploración y limpieza
 
