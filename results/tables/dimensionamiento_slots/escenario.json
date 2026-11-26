@@ -1,0 +1,106 @@
+{
+  "resumen": {
+    "estaciones": 179,
+    "diseno_id": "D026",
+    "objetivo_global_pct": 90.0,
+    "objetivo_local_pct": 90.0,
+    "solicitudes": 23552,
+    "viajes_atendidos": 22959,
+    "servicio_pct": 97.48216711956522,
+    "rechazos_sin_patinete": 582,
+    "rechazos_sin_slot_destino": 11,
+    "devoluciones_aceptadas": 22959,
+    "devoluciones_fallidas": 0,
+    "slots_totales": 4199,
+    "flota_inicial": 1984,
+    "coste_relativo": 14119.0,
+    "coste_relativo_referencia": 16139.0,
+    "ahorro_relativo_pct": 12.516264948261979,
+    "indisponibilidad_base_min": 0.0,
+    "validacion_temporal_ultima_semana_pct": 83.82793764988008,
+    "segundo_periodo_sin_reiniciar_pct": 82.81674592391305,
+    "alcance": "Dimensionamiento retrospectivo de movilidad; comprobar recarga y sostenibilidad antes del despliegue"
+  },
+  "parametros": {
+    "OBJETIVO_SERVICIO_PCT": 90.0,
+    "OBJETIVO_LOCAL_PCT": 90.0,
+    "MIN_SOLICITUDES_LOCAL": 20,
+    "FACTORES_RECURSOS": [
+      0.6,
+      0.75,
+      0.85,
+      0.9,
+      0.95,
+      0.98,
+      1.0
+    ],
+    "COSTE_SLOT": 1.0,
+    "COSTE_PATINETE": 5.0,
+    "MODULO_SLOTS": 1,
+    "INDISPONIBILIDAD_BASE_MIN": 0.0,
+    "DIAS_CALIBRACION": 21,
+    "AUMENTO_DEMANDA_PCT": 20,
+    "SEMILLA": 26,
+    "OBJETIVOS_COMPARAR_PCT": [
+      95,
+      98,
+      99,
+      100
+    ],
+    "ESCENARIOS_INDISPONIBILIDAD_MIN": [
+      0,
+      30,
+      60,
+      120
+    ]
+  },
+  "politica": "Reserva de slot en destino antes de autorizar la salida; sin redistribución ni reinicios",
+  "unidad_costes": "Unidades relativas; no euros ni presupuesto de instalación",
+  "seleccion": "Menor coste de la familia evaluada; ajuste retrospectivo al periodo completo",
+  "escenario_ubicaciones": {
+    "metodo": "H3 adaptativo, umbral máximo objetivo y compactación de hijos únicos",
+    "unidad_umbral": "nodos de actividad acumulados durante el periodo; O y D con peso 1",
+    "parametros": {
+      "NODOS_POR_ESTACION": 1000,
+      "RES_MIN": 7,
+      "RES_MAX": 13,
+      "COMPACTAR_GRUPOS": true,
+      "DISTANCIA_REFERENCIA_M": 300
+    },
+    "procedencia_eda": {
+      "origen": "data/raw/rome_u_journeys.csv",
+      "sha256_origen": "a2a3e147e05a6a4fc4462b991245245b3c954ac6ada3e265f0261b24cc7cf3f5",
+      "sha256_procesado": "d8b76452e73911e5d45f60548654c159f660a76ac28cda024eb3316b99c0c868",
+      "filtros": {
+        "DIS_MIN_M": 100,
+        "TT_MIN_S": 60,
+        "TT_MAX_S": 10800,
+        "VEL_MAX_KMH": 30
+      },
+      "viajes_originales": 25186,
+      "viajes_validos": 23552,
+      "primera_salida": "2021-02-01T00:21:03",
+      "ultima_llegada": "2021-02-28T23:15:24"
+    },
+    "versiones": {
+      "h3": "4.5.1",
+      "numpy": "2.5.4",
+      "pandas": "2.3.3",
+      "folium": "1.0.0"
+    },
+    "estaciones": 179,
+    "nodos": 47104,
+    "contornos": "Contención lógica exacta y geométrica aproximada entre resoluciones H3"
+  },
+  "sha256_entradas": {
+    "estaciones.csv": "2cc719e5d71a6a5985c4a0323d015e7fe1a8121f684d31fd7d2486a032a2d14c",
+    "viajes_estaciones.csv": "240f5717aefbcab4cc8244a16899cd022920a4b904a2ee52f79ba22edc5c30b8",
+    "escenario.json": "5f0b99ff4a776e873801b31aa68ed1253c757826b4054b06e23c6a30813e24c9"
+  },
+  "sha256_metodo": "79a472740985fc7c08549edf3e1c4de0387ec8d34b5f9f36b952375da49ef3dc",
+  "versiones": {
+    "numpy": "2.5.4",
+    "pandas": "2.3.3",
+    "folium": "1.0.0"
+  }
+}

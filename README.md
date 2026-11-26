@@ -98,8 +98,11 @@ La estructura de trabajo conserva las carpetas de código y el nombre de la memo
 ├── G02-P3_code/               # Código reutilizable; se implementará por fases
 │   ├── 1_movilidad/
 │   │   ├── 02_ubicacion_estaciones.ipynb # Propuesta mediante hexágonos adaptativos
+│   │   ├── 03_dimensionamiento_slots.ipynb # Inventario, capacidad, coste y servicio
 │   │   ├── hexagonos.py       # Agregación H3, nodos y asignación de estaciones
-│   │   └── test_hexagonos.py  # Comprobaciones del algoritmo espacial
+│   │   ├── slots.py           # Simulación continua y reserva de anclajes en destino
+│   │   ├── test_hexagonos.py  # Comprobaciones del algoritmo espacial
+│   │   └── test_slots.py      # Conservación de flota, reservas y continuidad temporal
 │   ├── 2_consumo/             # Consumo energético por viaje
 │   └── 3_estaciones/          # Operación, recarga, generación FV y almacenamiento
 ├── notebooks/
@@ -114,9 +117,9 @@ La estructura de trabajo conserva las carpetas de código y el nombre de la memo
 │       ├── metro_roma.csv     # Estaciones de metro de Roma (líneas A, B/B1 y C; OpenStreetMap)
 │       └── mapas/             # Mapas interactivos (HTML) que genera el notebook de EDA
 ├── results/
-│   ├── figures/ubicacion_estaciones/ # Tamaños, acceso y sensibilidad al umbral
-│   ├── tables/ubicacion_estaciones/  # Estaciones, asignaciones, flujos y geometrías
-│   └── maps/                  # Mapa interactivo de las estaciones propuestas
+│   ├── figures/               # Gráficas de ubicación y dimensionamiento de slots
+│   ├── tables/                # Resultados en ubicacion_estaciones/ y dimensionamiento_slots/
+│   └── maps/                  # Mapas de hexágonos y estaciones con sus slots
 ├── requirements.txt           # Dependencias de la fase actual
 └── README.md
 ```
@@ -125,7 +128,7 @@ La estructura de trabajo conserva las carpetas de código y el nombre de la memo
 
 ## Reproducibilidad
 
-El objetivo es poder regenerar las métricas, tablas y gráficas de la memoria (`G02-P3.pdf`). Actualmente están implementados el EDA y la propuesta de estaciones mediante hexágonos adaptativos; el consumo, la operación y el dimensionamiento energético se desarrollarán después.
+El objetivo es poder regenerar las métricas, tablas y gráficas de la memoria (`G02-P3.pdf`). Actualmente están implementados el EDA, la propuesta de estaciones mediante hexágonos adaptativos y el dimensionamiento de anclajes e inventario mediante una simulación de movilidad. El consumo y el dimensionamiento energético se desarrollarán después.
 
 1. **Clonar el repositorio:**
    ```bash
@@ -142,7 +145,22 @@ El objetivo es poder regenerar las métricas, tablas y gráficas de la memoria (
 3. **Preparar los datos:** El CSV original está en `data/raw/rome_u_journeys.csv` y las estaciones de metro en `data/external/metro_roma.csv`. Las futuras exportaciones de PVWatts se guardarán también en `data/external/`. Los archivos originales se conservan sin modificaciones.
 4. **Ejecutar el EDA:** Abrir `notebooks/01_eda_movilidad.ipynb` y ejecutar sus celdas en orden. El notebook localiza la raíz del repositorio por sí mismo, así que funciona tanto desde la raíz como desde `notebooks/`. Incluye limpieza, demanda, uso de la flota, mapas y una malla H3 de resolución fija (`HEX_RESOLUCION`). La limpieza exporta los viajes validados y su procedencia a `data/processed/`. Con `GUARDAR_HTML = True`, sus mapas se guardan en `data/external/mapas/`.
 5. **Proponer estaciones:** Abrir `G02-P3_code/1_movilidad/02_ubicacion_estaciones.ipynb` y ejecutar en orden. Verifica la procedencia de los viajes del EDA, construye los nodos y genera hexágonos de tamaños variables, una estación candidata por grupo, métricas de acceso, comparación de umbrales y flujos O-D entre estaciones. Funciona también al ejecutarlo desde su propia carpeta. Con `GUARDAR_RESULTADOS = True`, guarda tablas y geometrías en `results/tables/ubicacion_estaciones/`, figuras en `results/figures/ubicacion_estaciones/` y el mapa `results/maps/estaciones_hexagonos_adaptativos.html`.
-6. **Desarrollar las fases siguientes:** *Consumo $\rightarrow$ Operación y recarga $\rightarrow$ Dimensionamiento FV y baterías*. El número de nodos por grupo no determina la capacidad de anclajes ni el inventario simultáneo de patinetes.
+6. **Dimensionar anclajes e inventario:** Ejecutar `G02-P3_code/1_movilidad/03_dimensionamiento_slots.ipynb`. Consume las estaciones y viajes asignados del notebook 02 y conserva sus coordenadas. Calcula la referencia para atender todos los viajes, compara diseños por coste relativo y servicio, simula el inventario sin reinicios diarios y evalúa validación temporal, indisponibilidad tras las llegadas y pruebas de tensión. Las tablas se guardan en `results/tables/dimensionamiento_slots/` y las figuras en `results/figures/dimensionamiento_slots/`. El mapa final limpio se guarda en `results/maps/estaciones_slots.html`: cada estación muestra sus slots al pasar el cursor o pulsarla y puede buscarse por identificador.
+7. **Desarrollar las fases siguientes:** *Consumo $\rightarrow$ Estado de carga y potencia de recarga $\rightarrow$ Dimensionamiento FV y baterías*. Revisar las capacidades y la flota cuando se incorporen las restricciones energéticas.
+
+### Dimensionamiento de slots y servicio
+
+El notebook 03 propone una capacidad y un inventario inicial por estación. Antes de autorizar una salida se exige un patinete disponible y se reserva un anclaje de destino; una solicitud rechazada no genera una llegada posterior. No se redistribuyen vehículos ni se reinician inventarios cada día. Los viajes internos pueden reutilizar su propio slot.
+
+`OBJETIVO_SERVICIO_PCT`, `OBJETIVO_LOCAL_PCT` y `MIN_SOLICITUDES_LOCAL` controlan los criterios de selección. `COSTE_SLOT` y `COSTE_PATINETE` son unidades relativas, sin precios de mercado. `MODULO_SLOTS` permite respetar módulos constructivos. La búsqueda compara factores de stock y capacidad y elimina por estación los slots nunca ocupados ni reservados; es una heurística, no un óptimo global.
+
+El diseño principal se ajusta retrospectivamente al piloto. La auditoría temporal calibra otro diseño con los primeros días y evalúa la última semana sin reiniciar su inventario. La repetición del periodo comprueba si persisten desequilibrios. Si falla estas comprobaciones, el resultado no demuestra autonomía sostenida. El escenario base de indisponibilidad tras una llegada es cero minutos; los demás son sensibilidades, no tiempos reales de carga, que deben obtenerse en la fase energética.
+
+Comprobaciones de ubicación e inventario:
+
+```bash
+python -m unittest discover -s G02-P3_code/1_movilidad -p 'test_*.py' -v
+```
 
 ### Configuración de los hexágonos adaptativos
 
