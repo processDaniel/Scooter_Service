@@ -1,0 +1,5 @@
+escenario,solicitudes,viajes_atendidos,servicio_pct,rechazos_sin_patinete,rechazos_sin_slot_destino,devoluciones_aceptadas,devoluciones_fallidas,slots_totales,flota_inicial
+"Piloto, diseño elegido",23552,21210,90.05604619565217,1450,892,21210,0,2739,1317
+Demanda +20 %,28262,24273,85.88564149741703,2401,1588,24273,0,2739,1317
+Periodo 1 de la repetición continua,23552,21210,90.05604619565217,1450,892,21210,0,2739,1317
+Periodo 2 de la repetición continua,23552,19353,82.17136548913044,2532,1667,19353,0,2739,1317
