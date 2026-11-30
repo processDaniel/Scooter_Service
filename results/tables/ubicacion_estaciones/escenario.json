@@ -8,6 +8,14 @@
     "COMPACTAR_GRUPOS": true,
     "DISTANCIA_REFERENCIA_M": 300
   },
+  "anclajes": {
+    "metodo": "cuantil diario de la amplitud de ocupación con cota horaria, reequilibrado nocturno",
+    "CUANTIL_DIAS": 0.9,
+    "MARGEN_ANCLAJES": 0.1,
+    "ANCLAJES_MIN": 4,
+    "FACTOR_DEMANDA": 1.0,
+    "total_anclajes": 1229
+  },
   "procedencia_eda": {
     "origen": "data/raw/rome_u_journeys.csv",
     "sha256_origen": "a2a3e147e05a6a4fc4462b991245245b3c954ac6ada3e265f0261b24cc7cf3f5",
@@ -25,7 +33,7 @@
   },
   "versiones": {
     "h3": "4.5.1",
-    "numpy": "2.5.4",
+    "numpy": "2.4.6",
     "pandas": "2.3.3",
     "folium": "1.0.0"
   },
