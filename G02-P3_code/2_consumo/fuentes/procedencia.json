@@ -1,0 +1,25 @@
+{
+  "dem": {
+    "url": "https://s3.amazonaws.com/elevation-tiles-prod/skadi/N41/N41E012.hgt.gz",
+    "sha256": "2fca1b18dc37124a293d143832b3fd95d28f9b02f86bf09e269b1729b5c1d322",
+    "atribucion": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+  },
+  "osm": {
+    "url": "https://download.geofabrik.de/europe/italy/centro/centro-210101.osm.pbf",
+    "snapshot": "2021-01-01T21:42:03Z",
+    "fecha_archivo": "2021-01-01",
+    "bbox": [
+      41.77,
+      12.41,
+      41.98,
+      12.56
+    ],
+    "nodos": 252110,
+    "vias": 52887,
+    "sha256_pbf": "e5f357d7e066fca7e9c791debe4d3d3135d0dea12216a71246454eb4f379875d",
+    "sha256": "17e1f68c800ab50b84fac5e6d58fd874b1b75ffe7e7efade86e0b5d5507862dd",
+    "atribucion": "© OpenStreetMap contributors; extracto Geofabrik; ODbL 1.0; https://www.openstreetmap.org/copyright",
+    "limitacion": "Snapshot anterior al piloto de febrero de 2021; no reconstruye cambios dentro de enero/febrero ni restricciones de giro"
+  },
+  "fecha_acceso_utc": "2026-12-01T15:45:54.850407+00:00"
+}

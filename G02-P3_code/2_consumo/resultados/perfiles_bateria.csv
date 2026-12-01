@@ -1,0 +1,4 @@
+perfil,tension_V,capacidad_Ah,capacidad_Wh,aplicabilidad,energia_util_Wh,autonomia_equivalente_modelo_km,ciclos_equivalentes_flota_piloto
+ejemplo_docente_36V_7800mAh,36.0,7.8,280.8,Ejemplo de la diapositiva; no batería Lime verificada,224.64000000000001,20.71646020241271,1847.052028688108
+Lime_15_9Ah_36V_hipotesis,36.0,15.9,572.4,"15,9 Ah del README; 36 V es una hipótesis pendiente de confirmar",457.92,42.22970733568744,906.100995205487
+pack_docente_74p6s,22.8,230.0,5244.0,Pack independiente de 25 kg; no instalado en el Lime del modelo,4195.2,386.88432087411763,98.90393014027856

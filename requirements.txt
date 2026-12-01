@@ -3,4 +3,8 @@ pandas==2.3.3   # pandas 3.1.1 era bloqueado por Smart App Control de Windows en
 matplotlib
 folium>=0.17
 h3>=4.2,<5
+networkx>=3.4,<4
+osmium>=4.0,<5
+scipy>=1.14
+requests>=2.31
 jupyter

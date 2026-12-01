@@ -1,0 +1,9 @@
+{
+  "csv": "a2a3e147e05a6a4fc4462b991245245b3c954ac6ada3e265f0261b24cc7cf3f5",
+  "osm": "17e1f68c800ab50b84fac5e6d58fd874b1b75ffe7e7efade86e0b5d5507862dd",
+  "dem": "2fca1b18dc37124a293d143832b3fd95d28f9b02f86bf09e269b1729b5c1d322",
+  "geografia": "b954466ce955c244d1b7f6b70f2626171c0fb4f0f6e43e9d2c7acc1143f40159",
+  "paso_m": 30.0,
+  "sigma": 1.0,
+  "interpolar_estructuras": true
+}

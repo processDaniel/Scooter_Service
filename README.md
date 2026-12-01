@@ -103,7 +103,20 @@ La estructura de trabajo conserva las carpetas de código y el nombre de la memo
 │   │   ├── slots.py           # Simulación continua y reserva de anclajes en destino
 │   │   ├── test_hexagonos.py  # Comprobaciones del algoritmo espacial
 │   │   └── test_slots.py      # Conservación de flota, reservas y continuidad temporal
-│   ├── 2_consumo/             # Consumo energético por viaje
+│   ├── 2_consumo/
+│   │   ├── 04_estudio_consumo.ipynb # Análisis de distancias, calles, relieve y energía
+│   │   ├── ESTUDIO_CONSUMO.md # Explicación completa de métodos, fuentes y límites
+│   │   ├── parametros.json   # Parámetros conocidos e hipótesis explícitas
+│   │   ├── preparar_fuentes.py # OSM histórico Geofabrik y DEM Mapzen cacheados
+│   │   ├── analizar_consumo.py # Pipeline completo por viaje, vehículo y estación
+│   │   ├── geografia.py      # Grafo dirigido, rutas y perfiles de elevación
+│   │   ├── modelo_fisico.py  # Fuerzas, pérdidas, pendientes y energía
+│   │   ├── visualizaciones.py # Figuras y mapas HTML sin API key
+│   │   ├── test_consumo.py   # Pruebas físicas, topológicas y del DEM
+│   │   ├── fuentes/          # Fuentes comprimidas, atribuciones y procedencia
+│   │   ├── resultados/       # Análisis de todos los viajes y perfiles cacheados
+│   │   ├── figuras/          # Relieve, distancias, consumo y sensibilidad
+│   │   └── mapas/            # Alturas, rutas y consumo por estación
 │   └── 3_estaciones/          # Operación, recarga, generación FV y almacenamiento
 ├── notebooks/
 │   └── 01_eda_movilidad.ipynb # EDA: limpieza, demanda, flota y malla hexagonal fija
@@ -128,7 +141,7 @@ La estructura de trabajo conserva las carpetas de código y el nombre de la memo
 
 ## Reproducibilidad
 
-El objetivo es poder regenerar las métricas, tablas y gráficas de la memoria (`G02-P3.pdf`). Actualmente están implementados el EDA, la propuesta de estaciones mediante hexágonos adaptativos y el dimensionamiento de anclajes e inventario mediante una simulación de movilidad. El consumo y el dimensionamiento energético se desarrollarán después.
+El objetivo es poder regenerar las métricas, tablas y gráficas de la memoria (`G02-P3.pdf`). Están implementados el EDA, la propuesta de estaciones, el dimensionamiento de anclajes e inventario y el estudio de consumo mediante rutas por calles y perfiles de terreno. El suministro fotovoltaico, las baterías de estación y su simulación energética se desarrollarán después.
 
 1. **Clonar el repositorio:**
    ```bash
@@ -146,7 +159,24 @@ El objetivo es poder regenerar las métricas, tablas y gráficas de la memoria (
 4. **Ejecutar el EDA:** Abrir `notebooks/01_eda_movilidad.ipynb` y ejecutar sus celdas en orden. El notebook localiza la raíz del repositorio por sí mismo, así que funciona tanto desde la raíz como desde `notebooks/`. Incluye limpieza, demanda, uso de la flota, mapas y una malla H3 de resolución fija (`HEX_RESOLUCION`). La limpieza exporta los viajes validados y su procedencia a `data/processed/`. Con `GUARDAR_HTML = True`, sus mapas se guardan en `data/external/mapas/`.
 5. **Proponer estaciones:** Abrir `G02-P3_code/1_movilidad/02_ubicacion_estaciones.ipynb` y ejecutar en orden. Verifica la procedencia de los viajes del EDA, construye los nodos y genera hexágonos de tamaños variables, una estación candidata por grupo, métricas de acceso, comparación de umbrales y flujos O-D entre estaciones. Funciona también al ejecutarlo desde su propia carpeta. Con `GUARDAR_RESULTADOS = True`, guarda tablas y geometrías en `results/tables/ubicacion_estaciones/`, figuras en `results/figures/ubicacion_estaciones/` y el mapa `results/maps/estaciones_hexagonos_adaptativos.html`.
 6. **Dimensionar anclajes e inventario:** Ejecutar `G02-P3_code/1_movilidad/03_dimensionamiento_slots.ipynb`. Consume las estaciones y viajes asignados del notebook 02 y conserva sus coordenadas. Calcula la referencia para atender todos los viajes, compara diseños por coste relativo y servicio, simula el inventario sin reinicios diarios y evalúa validación temporal, indisponibilidad tras las llegadas y pruebas de tensión. Las tablas se guardan en `results/tables/dimensionamiento_slots/` y las figuras en `results/figures/dimensionamiento_slots/`. El mapa final limpio se guarda en `results/maps/estaciones_slots.html`: cada estación muestra sus slots al pasar el cursor o pulsarla y puede buscarse por identificador.
-7. **Desarrollar las fases siguientes:** *Consumo $\rightarrow$ Estado de carga y potencia de recarga $\rightarrow$ Dimensionamiento FV y baterías*. Revisar las capacidades y la flota cuando se incorporen las restricciones energéticas.
+7. **Estudiar el consumo:** Ejecutar `G02-P3_code/2_consumo/04_estudio_consumo.ipynb`. Audita todos los viajes originales, conserva la distancia registrada y la compara con una ruta candidata por calles. Utiliza OSM histórico cercano al piloto y un DEM de Roma para estimar pendientes y energía por viaje/patinete/estación. La explicación completa está en `G02-P3_code/2_consumo/ESTUDIO_CONSUMO.md`; mapas, figuras, fuentes y resultados se guardan en esa misma carpeta. El notebook permite inspeccionar cualquier `viaje_id`.
+8. **Desarrollar las fases siguientes:** *Estado de carga individual y potencia de recarga $\rightarrow$ Dimensionamiento FV y baterías*. Revisar capacidades y flota con restricciones energéticas y parámetros confirmados de batería/cargador.
+
+### Consumo, rutas y relieve
+
+`dis` es la distancia registrada en el CSV; no se sustituye por la línea recta ni se suma a la distancia de otra ruta. Sin GPS intermedio no se puede recuperar la trayectoria exacta. La ruta dirigida de OSM sirve como candidata y como proxy del perfil altimétrico; sus discrepancias y cobertura se informan explícitamente. El relieve procede de Mapzen Terrain Tiles, con malla de aproximadamente 30 m. Se señalan las limitaciones en puentes/túneles y en recorridos no identificables.
+
+El modelo incorpora rodadura, aerodinámica, pendientes, arranques equivalentes, auxiliares y pérdidas. Los parámetros no medidos quedan como hipótesis configurables y se evalúan mediante escenarios. Se mantienen separados el ejemplo docente de 280,8 Wh, la hipótesis de batería Lime con tensión no confirmada y el pack docente de 25 kg. Sus corrientes máximas no se trasladan al patinete.
+
+Para preparar las fuentes y generar resultados desde la raíz:
+
+```bash
+python G02-P3_code/2_consumo/preparar_fuentes.py
+python G02-P3_code/2_consumo/analizar_consumo.py
+python -m unittest discover -s G02-P3_code/2_consumo -p 'test_*.py' -v
+```
+
+Las fuentes y rutas quedan cacheadas para ejecutar el análisis localmente. Los totales son estimaciones físicas condicionadas a los parámetros y a la cobertura del modelo; la energía agrupada por hora de llegada todavía no es una curva de potencia de carga.
 
 ### Dimensionamiento de slots y servicio
 

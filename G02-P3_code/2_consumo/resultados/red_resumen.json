@@ -1,0 +1,8 @@
+{
+  "factor_heuristica": 0.9983561891766568,
+  "nodos_antes_componente": 183616,
+  "arcos_antes_componente": 302975,
+  "nodos": 178369,
+  "arcos": 293744,
+  "componentes_fuertes": 2574
+}

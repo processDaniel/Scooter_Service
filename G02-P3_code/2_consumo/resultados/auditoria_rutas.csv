@@ -1,0 +1,7 @@
+valido_eda,estado_ruta,viajes
+False,mismo_nodo_recorrido_no_identificable,833
+False,ruta_estimada_osm,799
+False,sin_ruta_dirigida,2
+True,mismo_nodo_recorrido_no_identificable,319
+True,ruta_estimada_osm,23110
+True,sin_ruta_dirigida,123
