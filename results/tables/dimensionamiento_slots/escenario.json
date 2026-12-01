@@ -1,32 +1,40 @@
 {
   "resumen": {
     "estaciones": 179,
-    "diseno_id": "D026",
+    "diseno_id": "D078",
     "objetivo_global_pct": 90.0,
-    "objetivo_local_pct": 90.0,
+    "objetivo_local_pct": 75.0,
     "solicitudes": 23552,
-    "viajes_atendidos": 22959,
-    "servicio_pct": 97.48216711956522,
-    "rechazos_sin_patinete": 582,
-    "rechazos_sin_slot_destino": 11,
-    "devoluciones_aceptadas": 22959,
+    "viajes_atendidos": 21210,
+    "servicio_pct": 90.05604619565217,
+    "rechazos_sin_patinete": 1450,
+    "rechazos_sin_slot_destino": 892,
+    "devoluciones_aceptadas": 21210,
     "devoluciones_fallidas": 0,
-    "slots_totales": 4199,
-    "flota_inicial": 1984,
-    "coste_relativo": 14119.0,
+    "slots_totales": 2739,
+    "flota_inicial": 1317,
+    "coste_relativo": 9324.0,
     "coste_relativo_referencia": 16139.0,
-    "ahorro_relativo_pct": 12.516264948261979,
+    "ahorro_relativo_pct": 42.226903773467996,
     "indisponibilidad_base_min": 0.0,
-    "validacion_temporal_ultima_semana_pct": 83.82793764988008,
-    "segundo_periodo_sin_reiniciar_pct": 82.81674592391305,
+    "validacion_temporal_ultima_semana_pct": 82.64388489208633,
+    "segundo_periodo_sin_reiniciar_pct": 82.17136548913044,
     "alcance": "Dimensionamiento retrospectivo de movilidad; comprobar recarga y sostenibilidad antes del despliegue"
   },
   "parametros": {
     "OBJETIVO_SERVICIO_PCT": 90.0,
-    "OBJETIVO_LOCAL_PCT": 90.0,
+    "OBJETIVO_LOCAL_PCT": 75.0,
     "MIN_SOLICITUDES_LOCAL": 20,
     "FACTORES_RECURSOS": [
+      0.55,
+      0.56,
+      0.57,
+      0.58,
+      0.59,
       0.6,
+      0.62,
+      0.65,
+      0.7,
       0.75,
       0.85,
       0.9,
@@ -67,6 +75,14 @@
       "COMPACTAR_GRUPOS": true,
       "DISTANCIA_REFERENCIA_M": 300
     },
+    "anclajes": {
+      "metodo": "cuantil diario de la amplitud de ocupación con cota horaria, reequilibrado nocturno",
+      "CUANTIL_DIAS": 0.9,
+      "MARGEN_ANCLAJES": 0.1,
+      "ANCLAJES_MIN": 4,
+      "FACTOR_DEMANDA": 1.0,
+      "total_anclajes": 1229
+    },
     "procedencia_eda": {
       "origen": "data/raw/rome_u_journeys.csv",
       "sha256_origen": "a2a3e147e05a6a4fc4462b991245245b3c954ac6ada3e265f0261b24cc7cf3f5",
@@ -84,7 +100,7 @@
     },
     "versiones": {
       "h3": "4.5.1",
-      "numpy": "2.5.4",
+      "numpy": "2.4.6",
       "pandas": "2.3.3",
       "folium": "1.0.0"
     },
@@ -93,13 +109,13 @@
     "contornos": "Contención lógica exacta y geométrica aproximada entre resoluciones H3"
   },
   "sha256_entradas": {
-    "estaciones.csv": "2cc719e5d71a6a5985c4a0323d015e7fe1a8121f684d31fd7d2486a032a2d14c",
-    "viajes_estaciones.csv": "240f5717aefbcab4cc8244a16899cd022920a4b904a2ee52f79ba22edc5c30b8",
-    "escenario.json": "5f0b99ff4a776e873801b31aa68ed1253c757826b4054b06e23c6a30813e24c9"
+    "estaciones.csv": "32ff992d10c679ad4773e11cb999d9d4dc5b6ac23235d9ab8bb4ace7399b1e7d",
+    "viajes_estaciones.csv": "9ad4368df58e6556e232a3ddd1fd632280ac46004ff557d0ec2f842c720f4871",
+    "escenario.json": "a9266a354e03e83f96ef1b27fdf0c76cb52cb6b47f4eec15682fc4b17ed98bb3"
   },
-  "sha256_metodo": "79a472740985fc7c08549edf3e1c4de0387ec8d34b5f9f36b952375da49ef3dc",
+  "sha256_metodo": "d8b32de311c07e8bacf0c24d7cbffec73bc98e3c4b4f290052fdbd2d082d5c4e",
   "versiones": {
-    "numpy": "2.5.4",
+    "numpy": "2.4.6",
     "pandas": "2.3.3",
     "folium": "1.0.0"
   }
