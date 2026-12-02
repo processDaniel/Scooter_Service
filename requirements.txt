@@ -1,0 +1,6 @@
+numpy
+pandas==2.3.3   # pandas 3.1.1 era bloqueado por Smart App Control de Windows en el equipo de desarrollo
+matplotlib
+folium>=0.17
+h3>=4.2,<5
+jupyter
