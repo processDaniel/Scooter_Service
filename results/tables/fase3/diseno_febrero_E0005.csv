@@ -1,0 +1,9 @@
+resultado,valor
+paneles,1.0
+bateria_kWh,4.0
+demanda_kWh,16.913608029280002
+produccion_kWh,35.758016000000005
+LLP_pct,0.0
+LLP_pct_si_bateria_llena_7_dias_antes,0.0
+nivel_minimo_bateria_kWh,0.9210423198559999
+crecimiento_demanda_sin_fallos_pct,55.0

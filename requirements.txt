@@ -4,3 +4,7 @@ matplotlib
 folium>=0.17
 h3>=4.2,<5
 jupyter
+scikit-learn    # K-Means (kmeans_estaciones.ipynb)
+scipy           # anclajes.py, kmeans_estaciones.ipynb
+seaborn         # kmeans_estaciones.ipynb
+requests        # API de altitudes (2_consumo/consumo_patin.ipynb)
