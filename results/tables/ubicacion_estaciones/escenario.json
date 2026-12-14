@@ -8,13 +8,21 @@
     "COMPACTAR_GRUPOS": true,
     "DISTANCIA_REFERENCIA_M": 300
   },
-  "anclajes": {
-    "metodo": "cuantil diario de la amplitud de ocupación con cota horaria, reequilibrado nocturno",
-    "CUANTIL_DIAS": 0.9,
-    "MARGEN_ANCLAJES": 0.1,
-    "ANCLAJES_MIN": 4,
-    "FACTOR_DEMANDA": 1.0,
-    "total_anclajes": 1229
+  "revision_manual": {
+    "celdas_eliminadas": [
+      "871e8050dffffff",
+      "871e80529ffffff",
+      "871e80504ffffff",
+      "871e8052dffffff",
+      "871e80519ffffff",
+      "871e8051cffffff",
+      "871e8050affffff"
+    ],
+    "celdas_fusionadas": [
+      "871e80521ffffff",
+      "871e8052cffffff",
+      "871e80cd2ffffff"
+    ]
   },
   "procedencia_eda": {
     "origen": "data/raw/rome_u_journeys.csv",
@@ -33,11 +41,11 @@
   },
   "versiones": {
     "h3": "4.5.1",
-    "numpy": "2.4.6",
+    "numpy": "2.5.5",
     "pandas": "2.3.3",
     "folium": "1.0.0"
   },
-  "estaciones": 179,
+  "estaciones": 170,
   "nodos": 47104,
   "contornos": "Contención lógica exacta y geométrica aproximada entre resoluciones H3"
 }

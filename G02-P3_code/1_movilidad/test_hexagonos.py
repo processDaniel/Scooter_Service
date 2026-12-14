@@ -6,7 +6,8 @@ import h3
 import numpy as np
 import pandas as pd
 
-from hexagonos import agregar_hexagonos, crear_nodos, geojson_hexagonos, hexagonos_adaptativos
+from hexagonos import (agregar_hexagonos, crear_nodos, geojson_hexagonos, hexagonos_adaptativos,
+                       revisar_estaciones)
 
 
 def nodos_sinteticos(lat, lon):
@@ -102,6 +103,42 @@ class HexagonosTest(unittest.TestCase):
             agregar_hexagonos(nodos.assign(lat=np.nan))
         with self.assertRaises(ValueError):
             agregar_hexagonos(nodos.assign(lat=95))
+
+    def test_revision_elimina_fusiona_y_conserva_los_nodos(self):
+        # Cuatro grupos separados unos 5 km, cada uno en su propia celda
+        lat = [41.90] * 6 + [41.95] * 4 + [42.00] * 2 + [42.05] * 2
+        nodos = nodos_sinteticos(lat, [12.5] * len(lat))
+        estaciones, asignaciones = hexagonos_adaptativos(nodos, umbral=10, res_max=8)
+        a, b, c, d = [asignaciones.celda_h3[i] for i in (0, 6, 10, 12)]
+        self.assertEqual(len({a, b, c, d}), 4)
+        tabla, base = revisar_estaciones(
+            estaciones, asignaciones, eliminar=[d], fusiones=[[a, b]], umbral=10)
+        por_celda = tabla.set_index("celda_h3")
+        self.assertEqual(set(por_celda.index), {a, c})
+        # La fusión conserva el identificador de la primera celda y suma sus nodos
+        original = estaciones.set_index("celda_h3")
+        self.assertEqual(por_celda.estacion_id[a], original.estacion_id[a])
+        self.assertEqual(por_celda.total[a], 10)
+        self.assertEqual(por_celda.celdas_h3[a].split(), [a, b])
+        # Los nodos de la eliminada pasan a la más cercana y no se pierde ninguno
+        self.assertEqual(por_celda.total[c], 4)
+        self.assertTrue((base.celda_h3[12:] == c).all())
+        self.assertEqual(tabla.total.sum(), len(nodos))
+        self.assertEqual(tabla.balance.sum(), nodos.tipo.eq("D").sum() - nodos.tipo.eq("O").sum())
+        # La tabla de entrada no se modifica
+        self.assertEqual(len(estaciones), 4)
+
+    def test_revision_vacia_no_cambia_nada_y_valida_celdas(self):
+        nodos = nodos_sinteticos([41.90] * 4 + [41.95] * 4, [12.5] * 8)
+        estaciones, asignaciones = hexagonos_adaptativos(nodos, umbral=10, res_max=8)
+        tabla, base = revisar_estaciones(estaciones, asignaciones, umbral=10)
+        pd.testing.assert_frame_equal(tabla[estaciones.columns], estaciones, check_dtype=False)
+        pd.testing.assert_frame_equal(base, asignaciones)
+        celda = estaciones.celda_h3[0]
+        for eliminar, fusiones in ((["no_existe"], []), ([celda], [[celda, estaciones.celda_h3[1]]]),
+                                   ([], [[celda]]), (list(estaciones.celda_h3), [])):
+            with self.assertRaises(ValueError):
+                revisar_estaciones(estaciones, asignaciones, eliminar, fusiones)
 
 
 if __name__ == "__main__":

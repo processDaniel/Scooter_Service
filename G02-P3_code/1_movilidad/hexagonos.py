@@ -191,6 +191,87 @@ def hexagonos_adaptativos(nodos, umbral=250, res_min=7, res_max=13, compactar=Tr
     return estaciones, base
 
 
+def revisar_estaciones(estaciones, asignaciones, eliminar=(), fusiones=(), umbral=250):
+    """Aplica una revisión manual sin perder nodos. Las celdas se identifican por H3.
+
+    eliminar: celdas cuya estación se quita. Cada nodo suyo pasa a la estación
+              que queda más cerca en línea recta.
+    fusiones: listas de celdas que se unen en una sola estación. Conserva el
+              identificador de la primera celda, y su ubicación se recalcula como
+              el nodo observado más próximo al centroide de todos sus nodos.
+    Las demás estaciones conservan identificador y ubicación.
+    """
+    eliminar = list(eliminar)
+    fusiones = [list(grupo) for grupo in fusiones]
+    tocadas = eliminar + [celda for grupo in fusiones for celda in grupo]
+    if len(set(tocadas)) != len(tocadas):
+        raise ValueError("Una celda no puede aparecer dos veces en la revisión.")
+    if faltan := set(tocadas).difference(estaciones.celda_h3):
+        raise ValueError(f"Celdas sin estación: {sorted(faltan)}. ¿Ha cambiado el umbral?")
+    if any(len(grupo) < 2 for grupo in fusiones):
+        raise ValueError("Cada fusión necesita al menos dos celdas.")
+
+    tabla = estaciones.set_index("celda_h3", drop=False).copy()
+    base = asignaciones.copy()
+    # Celdas que forman cada estación: una, salvo en las fusionadas
+    celdas = {celda: [celda] for celda in tabla.index}
+
+    # 1. Fusiones: los nodos pasan a la primera celda y se recalcula la ubicación
+    for grupo in fusiones:
+        principal = grupo[0]
+        base.loc[base.celda_h3.isin(grupo), "celda_h3"] = principal
+        nodos = base[base.celda_h3 == principal]
+        d = distancias_m(nodos.lat, nodos.lon, nodos.lat.mean(), nodos.lon.mean())
+        candidato = nodos.iloc[int(np.argmin(d))]
+        tabla.loc[principal, "estacion_lat"] = float(candidato.lat)
+        tabla.loc[principal, "estacion_lon"] = float(candidato.lon)
+        tabla.loc[principal, "nodo_candidato"] = candidato.nodo_id
+        tabla.loc[principal, "area_m2"] = tabla.loc[grupo, "area_m2"].sum()
+        tabla.loc[principal, "lado_equivalente_m"] = float(
+            np.sqrt(2 * tabla.loc[principal, "area_m2"] / (3 * np.sqrt(3))))
+        celdas[principal] = grupo
+        tabla = tabla.drop(index=grupo[1:])
+    # La densidad describe la zona, así que no cuenta los nodos que lleguen de fuera
+    propios = base.celda_h3.value_counts()
+
+    # 2. Eliminaciones: cada nodo va a la estación restante más cercana
+    tabla = tabla.drop(index=eliminar)
+    if tabla.empty:
+        raise ValueError("La revisión no puede eliminar todas las estaciones.")
+    huerfanos = base.celda_h3.isin(eliminar)
+    if huerfanos.any():
+        d = distancias_m(base.loc[huerfanos, "lat"].to_numpy()[:, None],
+                         base.loc[huerfanos, "lon"].to_numpy()[:, None],
+                         tabla.estacion_lat.to_numpy()[None, :],
+                         tabla.estacion_lon.to_numpy()[None, :])
+        base.loc[huerfanos, "celda_h3"] = tabla.index.to_numpy()[d.argmin(axis=1)]
+
+    # 3. Recalcular los recuentos y las distancias de todas las estaciones
+    for campo in ("estacion_id", "resolucion", "estacion_lat", "estacion_lon"):
+        base[campo] = base.celda_h3.map(tabla[campo])
+    base["distancia_estacion_m"] = distancias_m(
+        base.lat, base.lon, base.estacion_lat, base.estacion_lon)
+    por_celda = base.groupby("celda_h3")
+    tabla["salidas"] = base[base.tipo == "O"].celda_h3.value_counts()
+    tabla["llegadas"] = base[base.tipo == "D"].celda_h3.value_counts()
+    tabla[["salidas", "llegadas"]] = tabla[["salidas", "llegadas"]].fillna(0).astype(int)
+    tabla["total"] = tabla.salidas + tabla.llegadas
+    tabla["balance"] = tabla.llegadas - tabla.salidas
+    tabla["patinetes_distintos"] = por_celda.idS.nunique()
+    tabla["densidad_nodos_km2"] = propios / (tabla.area_m2 / 1_000_000)
+    tabla["supera_umbral"] = tabla.total > umbral
+    tabla["nodos_fuera_contorno"] = [
+        sum(h3.latlng_to_cell(la, lo, h3.get_resolution(celda)) not in celdas[celda]
+            for la, lo in zip(grupo.lat, grupo.lon))
+        for celda, grupo in ((c, por_celda.get_group(c)) for c in tabla.index)]
+    distancias = por_celda.distancia_estacion_m
+    tabla["distancia_media_m"] = distancias.mean()
+    tabla["distancia_p95_m"] = distancias.quantile(0.95)
+    tabla["distancia_max_m"] = distancias.max()
+    tabla["celdas_h3"] = [" ".join(celdas[celda]) for celda in tabla.index]
+    return tabla.reset_index(drop=True), base
+
+
 def geojson_hexagonos(tabla):
     """Contornos nominales H3, en el orden longitud/latitud de GeoJSON."""
     features = []
@@ -199,8 +280,13 @@ def geojson_hexagonos(tabla):
                     for lat, lon in h3.cell_to_boundary(fila["celda_h3"])]
         frontera.append(frontera[0])
         props = {k: (v.item() if isinstance(v, np.generic) else v) for k, v in fila.items()}
+        geometria = {"type": "Polygon", "coordinates": [frontera]}
+        # Una estación fusionada se dibuja con el contorno de todas sus celdas
+        celdas = str(fila.get("celdas_h3", fila["celda_h3"])).split()
+        if len(celdas) > 1:
+            geometria = h3.cells_to_geo(celdas)
         features.append({
             "type": "Feature", "id": fila["celda_h3"], "properties": props,
-            "geometry": {"type": "Polygon", "coordinates": [frontera]},
+            "geometry": geometria,
         })
     return {"type": "FeatureCollection", "features": features}
