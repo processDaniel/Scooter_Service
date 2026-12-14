@@ -79,6 +79,7 @@ El modelo de patinete utilizado como referencia para el modelado físico y energ
 | **Velocidad máxima** | $26\text{ km/h}$ |
 | **Batería** | 50 celdas / $15.9\text{ Ah}$ |
 | **Autonomía nominal** | $40\text{ km}$ |
+| **Consumo** | $13.5\text{ Wh/km}$ (dato del enunciado, p. 6, «Especificaciones de Consumo»; el enunciado cita como fuente `eixoduro.com/product/lime-s_3_gen`) |
 | **Tamaño de rueda** | $254\text{ mm}$ ($10\text{ pulgadas}$) |
 | **Suspensión y freno** | Suspensión delantera / Freno de tambor delantero |
 
