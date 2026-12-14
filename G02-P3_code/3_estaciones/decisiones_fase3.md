@@ -30,12 +30,45 @@ En la columna «Fuente», **SUPUESTO** indica que el valor o el criterio es nues
 
 | Decisión | Alternativas | Criterio | Fuente | Qué elegimos |
 | :--- | :--- | :--- | :--- | :--- |
-| Potencia de carga de un patinete | (a) Constante. (b) Decreciente al final de la carga | La opción (a) solo necesita datos del enunciado | Batería de 576 Wh y 7 h de carga: dato del enunciado, p. 6. Los 82,3 W (576 / 7) son cálculo nuestro. Que sea constante es un SUPUESTO | (a), 82,3 W |
+| Potencia de carga de un patinete | (a) Constante. (b) Decreciente al final de la carga | La opción (a) solo necesita datos del enunciado | Batería de 576 Wh y 7 h de carga: dato del enunciado comprobado, p. 6, «Especificaciones de Consumo». Los 82,3 W (576 / 7) son cálculo nuestro. Que sea constante es un SUPUESTO | (a), 82,3 W |
 | Cuándo empieza la carga | (a) Al anclarse el patinete. (b) Retrasarla a las horas de sol | Es el caso más sencillo y no necesita un sistema de control. La opción (b) reduciría la energía pedida de noche y se puede estudiar como mejora | SUPUESTO | (a) |
 | Hasta cuándo carga | (a) Hasta reponer lo gastado en el viaje, sin salir antes. (b) Permitir que salga a medio cargar | Así cada estación repone toda la energía de sus llegadas y el perfil suma lo mismo que la tabla diaria. En el piloto, 22 de los 341 patinetes con un viaje posterior a su llegada a E0005 (6 %) salieron antes de ese tiempo | SUPUESTO | (a) |
 | Paso de tiempo | (a) 15 minutos. (b) 1 hora | Una carga dura 26 minutos de media, así que con pasos de 1 hora no se verían los picos | SUPUESTO | (a) |
 | Separación entre día y noche | (a) Salida y puesta del sol de cada día. (b) Un horario fijo | En febrero de 2021 la salida pasa de las 07:22 a las 06:46 y la puesta, de las 17:25 a las 17:59 | Observatorio Naval de EE. UU. (USNO), https://aa.usno.navy.mil/api/rstt/oneday, para 41,90 N 12,50 E. Datos en `data/external/sol_roma_febrero_2021.csv` | (a) |
-| Día real que representa el día de diseño | (a) El de energía más parecida al percentil 95. (b) Un día ficticio escalado al percentil 95 | Se prefiere un día observado. El 20 de febrero pide 1,052 kWh, un 6 % más que el percentil 95 (0,994 kWh). Solo pide de noche el 11 % de su energía, frente al 32 % del mes: PENDIENTE decidir si sirve también para dimensionar la batería | Dato observado. El criterio de elección es un SUPUESTO | (a), 20 de febrero |
+| Demanda con la que se dimensiona la batería | (a) Los 28 días de febrero seguidos. (b) Solo el día de diseño | La opción (a) incluye las noches con más demanda, como la del 12 de febrero (546 Wh de noche, frente a 117 Wh el día de diseño), y la carga que pasa de un día al siguiente | Elección del grupo | (a) |
+| Día real que representa el día de diseño | (a) El de energía más parecida al percentil 95. (b) Un día ficticio escalado al percentil 95 | Se prefiere un día observado. El 20 de febrero pide 1,052 kWh, un 6 % más que el percentil 95 (0,994 kWh). Solo pide de noche el 11 % de su energía, frente al 32 % del mes, así que no sirve para dimensionar la batería | Dato observado. El criterio de elección es un SUPUESTO | (a), 20 de febrero |
+
+## Paneles solares de E0005
+
+Parámetros de PVWatts, leídos en la cabecera de `data/external/pvwatts_hourly.csv`:
+
+| Parámetro | Valor |
+| :--- | :--- |
+| Lugar de los datos solares | NSRDB, 41,89 N 12,50 E (Roma) |
+| Potencia del sistema | 0,4 kW: un panel de 400 W, no hay que multiplicar por 0,4 |
+| Tipo de módulo / montaje | Standard / fijo (*open rack*) |
+| Inclinación / orientación | 45° / 180° (sur) |
+| Pérdidas del sistema | 14,08 % |
+| Eficiencia del inversor / relación DC-AC | 96 % / 1,2 |
+
+| Decisión | Alternativas | Criterio | Fuente | Qué elegimos |
+| :--- | :--- | :--- | :--- | :--- |
+| Panel | Otros paneles comerciales | Elección del grupo | Ficha en `data/external/ficha_panel_400w.md` | Eleksol 400 W monocristalino |
+| Producción que se usa | (a) Salida en alterna (AC). (b) Salida en continua (DC) | La AC ya descuenta las pérdidas del sistema y del inversor. La opción (b) exigiría estimar esas pérdidas aparte | PVWatts. Que los cargadores se alimenten en alterna es un SUPUESTO | (a) |
+| Reparto de la energía en cada hora | (a) El sol cubre primero la demanda, lo que sobra carga la batería y lo que falta sale de ella. (b) Todo pasa por la batería | Evita las pérdidas de la batería cuando hay sol y permite simular el caso sin batería | SUPUESTO. No se limita la potencia de la batería, porque no tenemos su ficha | (a) |
+| Parte útil de la batería (DoD) | Dato del fabricante | La página que cita el enunciado (beeplanetfactory.com/beebatteryhome) da error 404 y no hemos encontrado la ficha | SUPUESTO | 0,9 |
+| Eficiencia de la batería | Dato del fabricante | Igual que la anterior. Se aplica una sola vez, al cargar, e incluye la carga y la descarga | SUPUESTO | 0,9 |
+| Nivel inicial de la batería | (a) Vacía el primer día del mes. (b) Simular los 7 días anteriores al mes y empezar a contar después. (c) Llena | Con (a), el único fallo de febrero (33 Wh, LLP del 0,23 %) se debía a empezar con la batería vacía. Con (b), la batería llega en un estado realista y la LLP de febrero es 0 %. El resultado es el mismo si la batería está vacía o llena 7 días antes | SUPUESTO: los 7 días previos usan el sol de la semana anterior del año típico y la demanda del 22 al 28 de febrero | (b). Sustituye a (a), que se usó en el paso 7 |
+| Eficiencia del cargador del patinete | Dato del fabricante | Sin dato todavía. Con 1 panel y 4 kWh, la LLP no pasa del 0,25 % aunque la eficiencia baje hasta 0,6 | PENDIENTE de fuente. Mientras tanto, SUPUESTO sin pérdidas | 1,0 |
+| Número de paneles | (a) 1 panel. (b) 2 paneles | Con (a) se cumple el periodo de estudio: LLP del 0 % en febrero. Se elige (b) para que la estación funcione todo el año, porque el mes crítico es en invierno; cuesta 198 € más por estación. **Resultado del paso 8:** con la demanda de febrero, 1 panel también da una LLP del 0 % en diciembre y en enero. El segundo panel aporta margen: en diciembre, la demanda puede crecer un 61 % sin fallos, frente a un 27 % con 1 panel | Elección del grupo. Precio: ficha del panel. LLP: `09_invierno_y_graficas.py` | (b) |
+| Capacidad de la batería | 4, 8 o 12 kWh | Las tres dan la misma LLP. En una prueba aparte, con 1,5 kWh ya salía el mismo resultado en febrero, así que se elige el mínimo del catálogo | Catálogo del enunciado. Elección del grupo | 4 kWh |
+| Tipo de módulo en PVWatts | (a) Standard. (b) Premium | En la versión 8, Standard supone un 19 % de eficiencia y pierde un 0,37 % de potencia por cada °C por encima de 25 °C; Premium, un 21 % y un 0,35 %. Nuestro panel tiene un 22,43 %, más cerca de Premium. Es conservador con calor, pero en invierno la diferencia es casi nula, porque las células trabajan a unos 25-28 °C de media | Ayuda de SAM (NREL): https://samrepo.nlr.gov/help/pvwatts.html. Temperatura de las células: cálculo nuestro con el CSV | (a), por ser la opción conservadora |
+
+Limitaciones de la simulación:
+
+- PVWatts usa un año meteorológico típico, no el tiempo real de febrero de 2021. El sol y la demanda de un mismo día no se corresponden.
+- Febrero no es el mes con menos sol. Según PVWatts, un panel da 1,277 kWh/día en febrero, 0,918 en diciembre y 0,813 en enero. Con el sol de enero o diciembre, la cuenta sencilla del paso 7 daría 2 paneles. La simulación da 1, porque la batería reparte la energía entre días y la demanda media (0,507 kWh/día) es la mitad que la del día de diseño.
+- No conocemos la demanda de diciembre ni de enero: se usa la de febrero de 2021, repitiendo sus 3 primeros días para llegar a 31. Si en esos meses se usaran más los patinetes, la LLP sería mayor: con un 50 % más de demanda y 1 panel, un 6,26 % en diciembre y un 4,39 % en enero; con 2 paneles, 0 %.
 
 ## Incoherencias por corregir
 
