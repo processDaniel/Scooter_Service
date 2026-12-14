@@ -38,6 +38,36 @@ En la columna «Fuente», **SUPUESTO** indica que el valor o el criterio es nues
 | Demanda con la que se dimensiona la batería | (a) Los 28 días de febrero seguidos. (b) Solo el día de diseño | La opción (a) incluye las noches con más demanda, como la del 12 de febrero (546 Wh de noche, frente a 117 Wh el día de diseño), y la carga que pasa de un día al siguiente | Elección del grupo | (a) |
 | Día real que representa el día de diseño | (a) El de energía más parecida al percentil 95. (b) Un día ficticio escalado al percentil 95 | Se prefiere un día observado. El 20 de febrero pide 1,052 kWh, un 6 % más que el percentil 95 (0,994 kWh). Solo pide de noche el 11 % de su energía, frente al 32 % del mes, así que no sirve para dimensionar la batería | Dato observado. El criterio de elección es un SUPUESTO | (a), 20 de febrero |
 
+## Paneles solares de E0005
+
+Parámetros de PVWatts, leídos en la cabecera de `data/raw/pvwatts_hourly.csv`:
+
+| Parámetro | Valor |
+| :--- | :--- |
+| Lugar de los datos solares | NSRDB, 41,89 N 12,50 E (Roma) |
+| Potencia del sistema | 0,4 kW: un panel de 400 W, no hay que multiplicar por 0,4 |
+| Tipo de módulo / montaje | Standard / fijo (*open rack*) |
+| Inclinación / orientación | 45° / 180° (sur) |
+| Pérdidas del sistema | 14,08 % |
+| Eficiencia del inversor / relación DC-AC | 96 % / 1,2 |
+
+| Decisión | Alternativas | Criterio | Fuente | Qué elegimos |
+| :--- | :--- | :--- | :--- | :--- |
+| Panel | Otros paneles comerciales | Elección del grupo | Ficha en `data/raw/ficha_panel_400W.md` | Eleksol 400 W monocristalino |
+| Producción que se usa | (a) Salida en alterna (AC). (b) Salida en continua (DC) | La AC ya descuenta las pérdidas del sistema y del inversor. La opción (b) exigiría estimar esas pérdidas aparte | PVWatts. Que los cargadores se alimenten en alterna es un SUPUESTO | (a) |
+| Reparto de la energía en cada hora | (a) El sol cubre primero la demanda, lo que sobra carga la batería y lo que falta sale de ella. (b) Todo pasa por la batería | Evita las pérdidas de la batería cuando hay sol y permite simular el caso sin batería | SUPUESTO. No se limita la potencia de la batería, porque no tenemos su ficha | (a) |
+| Parte útil de la batería (DoD) | Dato del fabricante | La página que cita el enunciado (beeplanetfactory.com/beebatteryhome) da error 404 y no hemos encontrado la ficha | SUPUESTO | 0,9 |
+| Eficiencia de la batería | Dato del fabricante | Igual que la anterior. Se aplica una sola vez, al cargar, e incluye la carga y la descarga | SUPUESTO | 0,9 |
+| Nivel de la batería el 1 de febrero | (a) Vacía. (b) A la mitad. (c) Llena | Es el caso más desfavorable: no cuenta con energía que no se haya producido en el mes. Con (b) o (c), la LLP con 1 panel y 4 kWh es 0 % | SUPUESTO | (a) |
+| Eficiencia del cargador del patinete | Dato del fabricante | Sin dato todavía. Con 1 panel y 4 kWh, la LLP no pasa del 0,25 % aunque la eficiencia baje hasta 0,6 | PENDIENTE de fuente. Mientras tanto, SUPUESTO sin pérdidas | 1,0 |
+| Número de paneles | De 1 a 5, con baterías de 0, 4, 8 y 12 kWh | La cuenta sencilla da 0,994 / 1,277 = 0,78, es decir, 1 panel. En la simulación, 1 panel y 4 kWh dan una LLP del 0,23 %, y cada panel más solo la baja 0,04 puntos | Resultado de la simulación (`08_paneles.py`) | PENDIENTE: lo decide el grupo |
+
+Limitaciones de la simulación:
+
+- PVWatts usa un año meteorológico típico, no el tiempo real de febrero de 2021. El sol y la demanda de un mismo día no se corresponden.
+- Febrero no es el mes con menos sol. Según PVWatts, un panel da 1,277 kWh/día en febrero, 0,918 en diciembre y 0,813 en enero. Con el sol de enero o diciembre, la cuenta sencilla daría 2 paneles.
+- La demanda es la de un solo mes del piloto.
+
 ## Incoherencias por corregir
 
 | Dónde | Qué ocurre | Qué hay que hacer |
