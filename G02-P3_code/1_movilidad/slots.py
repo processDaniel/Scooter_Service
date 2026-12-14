@@ -1,6 +1,8 @@
 """Inventario continuo, reserva de anclajes y búsqueda de diseños de movilidad.
 
-Los vehículos son intercambiables. No se redistribuyen ni se reinicia el stock.
+Los vehículos son intercambiables. Por defecto no se redistribuyen ni se reinicia
+el stock; con `redistribuciones` se devuelven los patinetes a su inventario
+inicial en los instantes indicados (por ejemplo, cada noche a las 3:00).
 La indisponibilidad tras una llegada es un escenario de duración fija, no un
 modelo energético. Empates: llegada, disponibilidad y, por último, salida.
 """
@@ -64,22 +66,60 @@ def preparar_eventos(viajes, estaciones, recarga_min=0):
                        int(salidas.min()), int(llegadas.max()), float(recarga_min))
 
 
-def dimensionar_referencia(plan):
+def instantes_redistribucion(plan, cada_dias=1, hora=3):
+    """Instantes (ns) en que se redistribuye: cada `cada_dias` días a la `hora` indicada.
+
+    El primero es el día `cada_dias` contado desde el primer día con salidas, de
+    modo que el inventario inicial cubre el primer periodo completo.
+    """
+    if isinstance(cada_dias, bool) or not isinstance(cada_dias, Integral) or cada_dias < 1:
+        raise ValueError("El periodo de redistribución debe ser un número entero de días ≥ 1.")
+    if not 0 <= hora < 24:
+        raise ValueError("La hora de redistribución debe estar entre 0 y 24.")
+    inicio = pd.Timestamp(plan.inicio_ns).normalize()
+    instantes, k = [], 1
+    while True:
+        t = inicio + pd.Timedelta(days=k * cada_dias, hours=hora)
+        if t.value >= plan.fin_ns:
+            return instantes
+        instantes.append(int(t.value))
+        k += 1
+
+
+def _instantes(redistribuciones):
+    instantes = sorted(int(t) for t in (redistribuciones or ()))
+    if len(set(instantes)) != len(instantes):
+        raise ValueError("Los instantes de redistribución no pueden repetirse.")
+    return instantes
+
+
+def dimensionar_referencia(plan, redistribuciones=None):
     """Mínimos exactos para reproducir todos los viajes con la política declarada.
 
     B = -min(saldo de vehículos disponibles).
     S_físico = B + max(saldo de vehículos aparcados).
     S_reserva = B + max(saldo de aparcados + reservas en tránsito).
     Se incluye el estado inicial, con todos los saldos iguales a cero.
+
+    Con redistribuciones, los saldos de aparcados y disponibles vuelven a cero en
+    cada instante (la estación recupera su inventario inicial) y los mínimos son
+    los del peor periodo. Las reservas de viajes en curso se conservan. Es exacto
+    si no hay patinetes en tránsito al redistribuir; si los hay, es aproximado.
     """
     n = len(plan.estaciones)
     fisico, disponible, reservas = [0] * n, [0] * n, [0] * n
+    balance = [0] * n
     min_disp, max_fisico, max_comprometido = [0] * n, [0] * n, [0] * n
-    for _, tipo, j in plan.eventos:
+    instantes, siguiente = _instantes(redistribuciones), 0
+    for tiempo, tipo, j in plan.eventos:
+        while siguiente < len(instantes) and tiempo >= instantes[siguiente]:
+            fisico, disponible = [0] * n, [0] * n
+            siguiente += 1
         o, d = plan.origen[j], plan.destino[j]
         if tipo == 0:
             reservas[d] -= 1
             fisico[d] += 1
+            balance[d] += 1
             max_fisico[d] = max(max_fisico[d], fisico[d])
         elif tipo == 1:
             disponible[d] += 1
@@ -87,6 +127,7 @@ def dimensionar_referencia(plan):
             disponible[o] -= 1
             min_disp[o] = min(min_disp[o], disponible[o])
             fisico[o] -= 1
+            balance[o] -= 1
             reservas[d] += 1
         for i in {o, d}:
             max_comprometido[i] = max(max_comprometido[i], fisico[i] + reservas[i])
@@ -96,7 +137,7 @@ def dimensionar_referencia(plan):
         "patinetes_iniciales_min": inicial,
         "slots_fisicos_min": inicial + np.asarray(max_fisico),
         "slots_reserva_min": inicial + np.asarray(max_comprometido),
-        "balance_final": fisico,
+        "balance_final": balance,
         "salidas_solicitadas": np.bincount(plan.origen, minlength=n),
         "llegadas_previstas": np.bincount(plan.destino, minlength=n),
     })
@@ -117,12 +158,29 @@ def _vectores_diseno(plan, diseno):
     return valores[:, 0].astype(int).tolist(), valores[:, 1].astype(int).tolist()
 
 
-def simular(plan, diseno, registrar_estaciones=(), tiempos_ocupacion=False):
+def _repartir(capacidades, total):
+    """Reparte `total` unidades llenando primero las mayores capacidades."""
+    reparto, restante = [0] * len(capacidades), total
+    for i in sorted(range(len(capacidades)), key=lambda i: (-capacidades[i], i)):
+        if restante == 0:
+            break
+        reparto[i] = min(capacidades[i], restante)
+        restante -= reparto[i]
+    return reparto
+
+
+def simular(plan, diseno, registrar_estaciones=(), tiempos_ocupacion=False,
+            redistribuciones=None):
     """Reproduce viajes enlazados con reserva de destino y conservación de flota.
 
     Una salida rechazada no genera llegada ni disponibilidad ficticias. Al
     salir de una estación hacia sí misma se libera y reserva el mismo anclaje.
     Estados: 1 atendido, 2 sin patinete listo, 3 sin anclaje reservable.
+
+    En cada instante de `redistribuciones` una furgoneta lleva los patinetes
+    listos que sobran respecto al inventario inicial a las estaciones a las que
+    les faltan, sin superar sus slots libres. Los patinetes en tránsito o
+    cargando no se mueven. Se cuenta cada patinete movido una vez.
     """
     slots, inicial = _vectores_diseno(plan, diseno)
     n, nv = len(slots), len(plan.viajes)
@@ -137,6 +195,8 @@ def simular(plan, diseno, registrar_estaciones=(), tiempos_ocupacion=False):
     registrar = {i for i, s in enumerate(plan.estaciones) if s in elegidas}
     registros = []
     en_transito = 0
+    instantes, siguiente = _instantes(redistribuciones), 0
+    movidos_por_vez = []
 
     def anotar(i, t, accion):
         if i in registrar:
@@ -152,9 +212,30 @@ def simular(plan, diseno, registrar_estaciones=(), tiempos_ocupacion=False):
                 llena_ns[i] += dt
             ultima[i] = t
 
+    def redistribuir(t):
+        sobran = [max(0, min(listos[i], aparcados[i] - inicial[i])) for i in range(n)]
+        faltan = [max(0, min(inicial[i] - aparcados[i], slots[i] - aparcados[i] - reservas[i]))
+                  for i in range(n)]
+        mover = min(sum(sobran), sum(faltan))
+        if mover:
+            quitar, poner = _repartir(sobran, mover), _repartir(faltan, mover)
+            for i in range(n):
+                if quitar[i] or poner[i]:
+                    acumular(i, t)
+                    cambio = poner[i] - quitar[i]
+                    aparcados[i] += cambio
+                    listos[i] += cambio
+                    max_ocupados[i] = max(max_ocupados[i], aparcados[i])
+                    max_comprometidos[i] = max(max_comprometidos[i], aparcados[i] + reservas[i])
+                    anotar(i, t, "redistribucion")
+        movidos_por_vez.append(mover)
+
     for i in registrar:
         anotar(i, plan.inicio_ns, "inicio")
     for tiempo, tipo, j in plan.eventos:
+        while siguiente < len(instantes) and tiempo >= instantes[siguiente]:
+            redistribuir(instantes[siguiente])
+            siguiente += 1
         o, d = plan.origen[j], plan.destino[j]
         afectados = {o, d} if tipo == 2 else {d}
         for i in afectados:
@@ -230,12 +311,14 @@ def simular(plan, diseno, registrar_estaciones=(), tiempos_ocupacion=False):
         "devoluciones_aceptadas": int((estados == 1).sum()),
         "devoluciones_fallidas": 0,
         "slots_totales": sum(slots), "flota_inicial": sum(inicial),
+        "redistribuciones": len(movidos_por_vez),
+        "patinetes_redistribuidos": int(sum(movidos_por_vez)),
     }
     return {"resumen": resumen, "por_estacion": por_estacion, "estados": estados, "traza": traza}
 
 
 def explorar_disenos(plan, referencia, factores, coste_slot=1, coste_patinete=5,
-                     modulo_slots=1, minimo_solicitudes_local=20):
+                     modulo_slots=1, minimo_solicitudes_local=20, redistribuciones=None):
     """Búsqueda reproducible en una familia de diseños; no es un óptimo global."""
     if (not isinstance(modulo_slots, Integral) or isinstance(modulo_slots, bool)
             or modulo_slots < 1):
@@ -259,7 +342,7 @@ def explorar_disenos(plan, referencia, factores, coste_slot=1, coste_patinete=5,
             diseno_id = f"D{len(registros) + 1:03d}"
             diseno = pd.DataFrame({"estacion_id": plan.estaciones, "slots": slots,
                                    "patinetes_iniciales": stock})
-            resultado = simular(plan, diseno)
+            resultado = simular(plan, diseno, redistribuciones=redistribuciones)
             locales = resultado["por_estacion"]
             # Eliminar capacidad nunca comprometida conserva toda la trayectoria:
             # cada salida aceptada sigue cabiendo y las antes bloqueadas no ganan
