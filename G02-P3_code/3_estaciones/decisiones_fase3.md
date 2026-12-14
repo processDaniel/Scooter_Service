@@ -20,6 +20,24 @@ En la columna «Fuente», **SUPUESTO** indica que el valor o el criterio es nues
 | Estación de diseño | (a) La del percentil 95 de energía diaria más alto. (b) La que más viajes recibe | Los paneles y las baterías se dimensionan por energía, no por número de viajes, y la estación con más viajes (E0001) no es la que más energía repone | SUPUESTO | (a): E0005, con 0,994 kWh/día |
 | Estaciones con poca demanda | (a) Mantenerlas y revisarlas después. (b) Quitarlas o fijarles un mínimo ahora | Hay 11 estaciones con viajes en menos de 14 de los 28 días. Están en `results/tables/fase3/estaciones_poca_demanda.csv` | Número de viajes y de días: dato observado. Límite de 14 días, la mitad del periodo: SUPUESTO | (a). PENDIENTE decidir cuáles están justificadas |
 
+## Fiabilidad del suministro
+
+| Decisión | Alternativas | Criterio | Fuente | Qué elegimos |
+| :--- | :--- | :--- | :--- | :--- |
+| Definición de la probabilidad de pérdida de carga (LLP) | (a) Por energía: energía no cubierta / energía demandada. (b) Por días: días con algún déficit / días totales | El sistema tiene batería, y en una estación de recarga importa cuánta energía falta. La opción (b) cuenta igual un día al que le falta 1 Wh que un día sin suministro | Elección del grupo. La definición por energía se usa en la literatura de sistemas aislados; PENDIENTE confirmarla en Egido y Lorenzo (1992) | (a). Se descarta (b) |
+
+## Perfil horario de la estación de diseño (E0005)
+
+| Decisión | Alternativas | Criterio | Fuente | Qué elegimos |
+| :--- | :--- | :--- | :--- | :--- |
+| Potencia de carga de un patinete | (a) Constante. (b) Decreciente al final de la carga | La opción (a) solo necesita datos del enunciado | Batería de 576 Wh y 7 h de carga: dato del enunciado comprobado, p. 6, «Especificaciones de Consumo». Los 82,3 W (576 / 7) son cálculo nuestro. Que sea constante es un SUPUESTO | (a), 82,3 W |
+| Cuándo empieza la carga | (a) Al anclarse el patinete. (b) Retrasarla a las horas de sol | Es el caso más sencillo y no necesita un sistema de control. La opción (b) reduciría la energía pedida de noche y se puede estudiar como mejora | SUPUESTO | (a) |
+| Hasta cuándo carga | (a) Hasta reponer lo gastado en el viaje, sin salir antes. (b) Permitir que salga a medio cargar | Así cada estación repone toda la energía de sus llegadas y el perfil suma lo mismo que la tabla diaria. En el piloto, 22 de los 341 patinetes con un viaje posterior a su llegada a E0005 (6 %) salieron antes de ese tiempo | SUPUESTO | (a) |
+| Paso de tiempo | (a) 15 minutos. (b) 1 hora | Una carga dura 26 minutos de media, así que con pasos de 1 hora no se verían los picos | SUPUESTO | (a) |
+| Separación entre día y noche | (a) Salida y puesta del sol de cada día. (b) Un horario fijo | En febrero de 2021 la salida pasa de las 07:22 a las 06:46 y la puesta, de las 17:25 a las 17:59 | Observatorio Naval de EE. UU. (USNO), https://aa.usno.navy.mil/api/rstt/oneday, para 41,90 N 12,50 E. Datos en `data/external/sol_roma_febrero_2021.csv` | (a) |
+| Demanda con la que se dimensiona la batería | (a) Los 28 días de febrero seguidos. (b) Solo el día de diseño | La opción (a) incluye las noches con más demanda, como la del 12 de febrero (546 Wh de noche, frente a 117 Wh el día de diseño), y la carga que pasa de un día al siguiente | Elección del grupo | (a) |
+| Día real que representa el día de diseño | (a) El de energía más parecida al percentil 95. (b) Un día ficticio escalado al percentil 95 | Se prefiere un día observado. El 20 de febrero pide 1,052 kWh, un 6 % más que el percentil 95 (0,994 kWh). Solo pide de noche el 11 % de su energía, frente al 32 % del mes, así que no sirve para dimensionar la batería | Dato observado. El criterio de elección es un SUPUESTO | (a), 20 de febrero |
+
 ## Incoherencias por corregir
 
 | Dónde | Qué ocurre | Qué hay que hacer |
