@@ -1,0 +1,16 @@
+,Sin redistribución,Redistribución diaria
+viajes atendidos,21312.0,21630.0
+viajes internos (misma estación),3247.0,3326.0
+viajes sin altura,0.0,0.0
+distancia total (km),43590.53046938822,44445.57336588568
+consumo en llano (kWh),588.4721613367409,600.0152404394566
+consumo con desnivel (kWh),590.3115856136806,602.6424454658194
+consumo diario medio (kWh/día),21.08255662906002,21.52294448092212
+consumo medio por viaje (Wh),27.698554129771047,27.861416803782678
+consumo medio (Wh/km),13.542197795189285,13.55911061164033
+viajes en subida (%),42.52533783783784,42.552011095700415
+viajes con consumo 0 (%),0.6240615615615616,0.6148867313915858
+patinetes,1135.0,499.0
+viajes por patinete y día,0.6706104468219005,1.5480961923847696
+consumo por patinete y día (Wh),18.57493976128636,43.132153268381
+batería por patinete y día (%),3.245097791978749,7.535316783434836

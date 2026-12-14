@@ -1,0 +1,98 @@
+{
+  "resumen": {
+    "estaciones": 140,
+    "diseno_id": "D032",
+    "objetivo_global_pct": 90.0,
+    "objetivo_local_pct": 75.0,
+    "solicitudes": 23552,
+    "viajes_atendidos": 21312,
+    "servicio_pct": 90.48913043478261,
+    "rechazos_sin_patinete": 1510,
+    "rechazos_sin_slot_destino": 730,
+    "devoluciones_aceptadas": 21312,
+    "devoluciones_fallidas": 0,
+    "slots_totales": 2426,
+    "flota_inicial": 1135,
+    "redistribuciones": 0,
+    "patinetes_redistribuidos": 0,
+    "coste_relativo": 8101.0,
+    "coste_relativo_referencia": 14723.0,
+    "ahorro_relativo_pct": 44.97724648509135,
+    "indisponibilidad_base_min": 0.0,
+    "validacion_temporal_ultima_semana_pct": 84.63729016786571,
+    "segundo_periodo_sin_reiniciar_pct": 83.35173233695652,
+    "alcance": "Dimensionamiento retrospectivo de movilidad; comprobar recarga y sostenibilidad antes del despliegue"
+  },
+  "parametros": {
+    "OBJETIVO_SERVICIO_PCT": 90.0,
+    "OBJETIVO_LOCAL_PCT": 75.0,
+    "MIN_SOLICITUDES_LOCAL": 20,
+    "FACTORES_RECURSOS": [
+      0.55,
+      0.56,
+      0.57,
+      0.58,
+      0.59,
+      0.6,
+      0.62,
+      0.65,
+      0.7,
+      0.75,
+      0.85,
+      0.9,
+      0.95,
+      0.98,
+      1.0
+    ],
+    "COSTE_SLOT": 1.0,
+    "COSTE_PATINETE": 5.0,
+    "MODULO_SLOTS": 1,
+    "INDISPONIBILIDAD_BASE_MIN": 0.0,
+    "DIAS_CALIBRACION": 21,
+    "AUMENTO_DEMANDA_PCT": 20,
+    "SEMILLA": 26,
+    "OBJETIVOS_COMPARAR_PCT": [
+      95,
+      98,
+      99,
+      100
+    ],
+    "ESCENARIOS_INDISPONIBILIDAD_MIN": [
+      0,
+      30,
+      60,
+      120
+    ]
+  },
+  "politica": "Reserva de slot en destino antes de autorizar la salida; sin redistribución ni reinicios",
+  "unidad_costes": "Unidades relativas; no euros ni presupuesto de instalación",
+  "seleccion": "Menor coste de la familia evaluada; ajuste retrospectivo al periodo completo",
+  "escenario_ubicaciones": {
+    "metodo": "LSCP voraz con eliminación de redundantes",
+    "estaciones": 140,
+    "nodos": 47104,
+    "parametros": {
+      "RADIO_M": 300,
+      "COBERTURA_OBJETIVO_PCT": 90,
+      "LADO_CANDIDATO_M": 50,
+      "LADO_DEMANDA_M": 10,
+      "NODOS_POR_ESTACION": null
+    },
+    "procedencia_eda": {
+      "origen": "data/raw/rome_u_journeys.csv",
+      "sha256_origen": "a2a3e147e05a6a4fc4462b991245245b3c954ac6ada3e265f0261b24cc7cf3f5",
+      "sha256_procesado": "d8b76452e73911e5d45f60548654c159f660a76ac28cda024eb3316b99c0c868"
+    }
+  },
+  "sha256_entradas": {
+    "estaciones.csv": "fd3a9058b23b3cfb2b73b81ddb61594c27c0d116a124923f48e11e4ce5a21d14",
+    "viajes_estaciones.csv": "1bf7631f5f40eb4083def2aeef73f3f7b293d561a63c2d168cf8c8567bb4071b",
+    "escenario.json": "30279125088348475a96f2dd9332158620dd2da929abc73fbb586ef71286b80d"
+  },
+  "sha256_metodo": "5ae7d3a900cd5a3603877435f5e534d400043f77f121487de205e7e169eeeac3",
+  "versiones": {
+    "numpy": "2.4.4",
+    "pandas": "2.3.3",
+    "folium": "1.0.0"
+  }
+}

@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_9d4f017a237e5596986472ad3b06d7a2 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+
+
+                    <style>
+                        .foliumtooltip {
+
+                        }
+                       .foliumtooltip table{
+                            margin: auto;
+                        }
+                        .foliumtooltip tr{
+                            text-align: left;
+                        }
+                        .foliumtooltip th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+
+
+                    <style>
+                        .foliumpopup {
+                            font-family:Arial,sans-serif;font-size:14px;line-height:1.7;
+                        }
+                       .foliumpopup table{
+                            margin: auto;
+                        }
+                        .foliumpopup tr{
+                            text-align: left;
+                        }
+                        .foliumpopup th{
+                            padding: 2px; padding-right: 8px;
+                        }
+                    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/leaflet-search@2.9.7/dist/leaflet-search.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet-search@2.9.7/dist/leaflet-search.min.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.css"/>
+</head>
+<body>
+
+    <div style="position:fixed;bottom:28px;left:12px;z-index:900;background:white;padding:12px 16px;border:1px solid #d5dde3;border-radius:6px;box-shadow:0 2px 8px #0002;font:13px/1.6 Arial,sans-serif;color:#213547;max-width:340px;"><strong style="font-size:16px">Slots propuestos por estación</strong><br>140 estaciones · 2,426 slots · 1,135 patinetes iniciales<br>90.49 % de viajes del piloto atendidos<br><span style="color:#5d6d79">Selecciona una estación para ver su capacidad.<br>Propuesta LSCP (R = 300 m) · recarga real pendiente</span></div>
+
+            <div class="folium-map" id="map_9d4f017a237e5596986472ad3b06d7a2" ></div>
+
+</body>
+<script>
+
+
+            var map_9d4f017a237e5596986472ad3b06d7a2 = L.map(
+                "map_9d4f017a237e5596986472ad3b06d7a2",
+                {
+                    center: [41.890958999999995, 12.4850095],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 13,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_9d4f017a237e5596986472ad3b06d7a2);
+
+
+
+
+
+            var tile_layer_a13f53303d686cdd54ff377539d8aa1b = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+
+
+            tile_layer_a13f53303d686cdd54ff377539d8aa1b.addTo(map_9d4f017a237e5596986472ad3b06d7a2);
+
+
+        function geo_json_9314448d891131811f66fe5fac26e9a2_styler(feature) {
+            switch(feature.id) {
+                case "E0001": case "E0004": case "E0044": case "E0104":
+                    return {"color": "#ffffff", "fillColor": "#2878b5", "fillOpacity": 0.9, "radius": 9.196152422706632, "weight": 1.5};
+                case "E0002": case "E0031": case "E0056":
+                    return {"color": "#ffffff", "fillColor": "#2878b5", "fillOpacity": 0.9, "radius": 8.79583152331272, "weight": 1.5};
+                case "E0003": case "E0054":
+                    return {"color": "#ffffff", "fillColor": "#2878b5", "fillOpacity": 0.9, "radius": 8.582575694955839, "weight": 1.5};
+                case "E0005":
+                    return {"color": "#ffffff", "fillColor": "#2878b5", "fillOpacity": 0.9, "radius": 10.782329983125269, "weight": 1.5};
+                case "E0006": case "E0009": case "E0025": case "E0037": case "E0050": case "E0076": case "E0097": case "E0109": case "E0113": case "E0119": case "E0139":
+                    return {"color": "#ffffff", "fillColor": "#2878b5", "fillOpacity": 0.9, "radius": 7.872983346207417, "weight": 1.5};
+                case "E0007": case "E0011": case "E0110":
+                    return {"color": "#ffffff", "fillColor": "#2878b5", "fillOpacity": 0.9, "radius": 8.69041575982343, "weight": 1.5};
+                case "E0008":
+                    return {"color": "#ffffff", "fillColor": "#2878b5", "fillOpacity": 0.9, "radius": 8.358898943540673, "weight": 1.5};
+                case "E0010": case "E0041": case "E0042": case "E0100":
+                    return {"color": "#ffffff", "fillColor": "#2878b5", "fillOpacity": 0.9, "radius": 9.291502622129181, "weight": 1.5};
+                case "E0012": case "E0023": case "E0039": case "E0081": case "E0118":
+                    return {"color": "#ffffff", "fillColor": "#2878b5", "fillOpacity": 0.9, "radius": 9.0, "weight": 1.5};
+                case "E0013": case "E0027": case "E0078":
+                    return {"color": "#ffffff", "fillColor": "#2878b5", "fillOpacity": 0.9, "radius": 9.477225575051662, "weight": 1.5};
+                case "E0014":
+                    return {"color": "#ffffff", "fillColor": "#2878b5", "fillOpacity": 0.9, "radius": 9.8309518948453, "weight": 1.5};
+                case "E0015":
+                    return {"color": "#ffffff", "fillColor": "#2878b5", "fillOpacity": 0.9, "radius": 10.557438524302, "weight": 1.5};
+                case "E0016": case "E0038": case "E0052": case "E0106": case "E0114":
+                    return {"color": "#ffffff", "fillColor": "#2878b5", "fillOpacity": 0.9, "radius": 8.123105625617661, "weight": 1.5};
+                case "E0017":
+                    return {"color": "#ffffff", "fillColor": "#2878b5", "fillOpacity": 0.9, "radius": 9.385164807134505, "weight": 1.5};
+                case "E0018": case "E0045": case "E0047": case "E0084": case "E0088": case "E0111":
+                    return {"color": "#ffffff", "fillColor": "#2878b5", "fillOpacity": 0.9, "radius": 8.47213595499958, "weight": 1.5};
+                case "E0019": case "E0033": case "E0087": case "E0092": case "E0108": case "E0112": case "E0120": case "E0122":
+                    return {"color": "#ffffff", "fillColor": "#2878b5", "fillOpacity": 0.9, "radius": 8.0, "weight": 1.5};
+                case "E0020": case "E0060":
+                    return {"color": "#ffffff", "fillColor": "#2878b5", "fillOpacity": 0.9, "radius": 10.403124237432849, "weight": 1.5};
+                case "E0021":
+                    return {"color": "#ffffff", "fillColor": "#2878b5", "fillOpacity": 0.9, "radius": 10.244997998398398, "weight": 1.5};
+                case "E0022":
+                    return {"color": "#ffffff", "fillColor": "#2878b5", "fillOpacity": 0.9, "radius": 9.099019513592784, "weight": 1.5};
+                case "E0024": case "E0080":
+                    return {"color": "#ffffff", "fillColor": "#2878b5", "fillOpacity": 0.9, "radius": 10.164414002968975, "weight": 1.5};
+                case "E0026": case "E0046": case "E0053": case "E0055": case "E0065": case "E0071": case "E0073": case "E0079": case "E0102": case "E0125": case "E0129": case "E0133":
+                    return {"color": "#ffffff", "fillColor": "#2878b5", "fillOpacity": 0.9, "radius": 7.3166247903554, "weight": 1.5};
+                case "E0028": case "E0034": case "E0049": case "E0075": case "E0090": case "E0091": case "E0094": case "E0098": case "E0124": case "E0127":
+                    return {"color": "#ffffff", "fillColor": "#2878b5", "fillOpacity": 0.9, "radius": 7.60555127546399, "weight": 1.5};
+                case "E0029": case "E0030": case "E0035": case "E0057":
+                    return {"color": "#ffffff", "fillColor": "#2878b5", "fillOpacity": 0.9, "radius": 9.916079783099615, "weight": 1.5};
+                case "E0032":
+                    return {"color": "#ffffff", "fillColor": "#2878b5", "fillOpacity": 0.9, "radius": 9.567764362830022, "weight": 1.5};
+                case "E0036": case "E0048": case "E0063": case "E0066": case "E0067": case "E0077":
+                    return {"color": "#ffffff", "fillColor": "#2878b5", "fillOpacity": 0.9, "radius": 7.741657386773941, "weight": 1.5};
+                case "E0040": case "E0043": case "E0058": case "E0069": case "E0089": case "E0093": case "E0095": case "E0099": case "E0115": case "E0126": case "E0130": case "E0135":
+                    return {"color": "#ffffff", "fillColor": "#2878b5", "fillOpacity": 0.9, "radius": 6.82842712474619, "weight": 1.5};
+                case "E0051": case "E0062": case "E0068": case "E0070": case "E0123": case "E0140":
+                    return {"color": "#ffffff", "fillColor": "#2878b5", "fillOpacity": 0.9, "radius": 7.16227766016838, "weight": 1.5};
+                case "E0059":
+                    return {"color": "#ffffff", "fillColor": "#2878b5", "fillOpacity": 0.9, "radius": 9.65685424949238, "weight": 1.5};
+                case "E0061": case "E0064": case "E0072": case "E0082": case "E0085": case "E0103": case "E0128": case "E0136":
+                    return {"color": "#ffffff", "fillColor": "#2878b5", "fillOpacity": 0.9, "radius": 7.0, "weight": 1.5};
+                case "E0074": case "E0116": case "E0117":
+                    return {"color": "#ffffff", "fillColor": "#2878b5", "fillOpacity": 0.9, "radius": 6.645751311064591, "weight": 1.5};
+                case "E0083": case "E0086": case "E0101": case "E0105": case "E0107": case "E0121": case "E0137":
+                    return {"color": "#ffffff", "fillColor": "#2878b5", "fillOpacity": 0.9, "radius": 7.464101615137754, "weight": 1.5};
+                case "E0096":
+                    return {"color": "#ffffff", "fillColor": "#2878b5", "fillOpacity": 0.9, "radius": 8.242640687119284, "weight": 1.5};
+                case "E0131": case "E0132": case "E0138":
+                    return {"color": "#ffffff", "fillColor": "#2878b5", "fillOpacity": 0.9, "radius": 6.449489742783178, "weight": 1.5};
+                default:
+                    return {"color": "#ffffff", "fillColor": "#2878b5", "fillOpacity": 0.9, "radius": 6.0, "weight": 1.5};
+            }
+        }
+        function geo_json_9314448d891131811f66fe5fac26e9a2_highlighter(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#17496b", "weight": 3};
+            }
+        }
+        function geo_json_9314448d891131811f66fe5fac26e9a2_pointToLayer(feature, latlng) {
+            var opts = {
+  "stroke": true,
+  "color": "white",
+  "weight": 1.5,
+  "opacity": 1.0,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": null,
+  "dashOffset": null,
+  "fill": true,
+  "fillColor": "#2878b5",
+  "fillOpacity": 0.9,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "radius": 7,
+};
+
+            let style = geo_json_9314448d891131811f66fe5fac26e9a2_styler(feature)
+            Object.assign(opts, style)
+
+            return new L.CircleMarker(latlng, opts)
+        }
+
+        function geo_json_9314448d891131811f66fe5fac26e9a2_onEachFeature(feature, layer) {
+            (function propagate(parent){
+                if (typeof parent.eachLayer !== "function") {return;}
+                parent.eachLayer(function (child) {
+                    if (child.feature === undefined) { child.feature = feature; }
+                    propagate(child);
+                })
+            })(layer)
+
+            layer.on({
+                mouseout: function(e) {
+                    if(typeof e.target.setStyle === "function"){
+                            geo_json_9314448d891131811f66fe5fac26e9a2.resetStyle(e.target);
+                    }
+                },
+                mouseover: function(e) {
+                    if(typeof e.target.setStyle === "function"){
+                        const highlightStyle = geo_json_9314448d891131811f66fe5fac26e9a2_highlighter(e.target.feature)
+                        e.target.setStyle(highlightStyle);
+                    }
+                },
+            });
+        };
+        var geo_json_9314448d891131811f66fe5fac26e9a2 = L.geoJson(null, {
+                onEachFeature: geo_json_9314448d891131811f66fe5fac26e9a2_onEachFeature,
+
+                style: geo_json_9314448d891131811f66fe5fac26e9a2_styler,
+                pointToLayer: geo_json_9314448d891131811f66fe5fac26e9a2_pointToLayer,
+            ...{
+}
+        });
+
+        function geo_json_9314448d891131811f66fe5fac26e9a2_add (data) {
+            geo_json_9314448d891131811f66fe5fac26e9a2
+                .addData(data);
+        }
+            geo_json_9314448d891131811f66fe5fac26e9a2_add({"features": [{"geometry": {"coordinates": [12.493919, 41.890385], "type": "Point"}, "id": "E0001", "properties": {"balance_piloto": 37, "estacion_id": "E0001", "patinetes_iniciales": 2, "radio": 9.196152422706632, "servicio": "96.25 %", "slots": 27, "slots_referencia_todos_viajes": 47}, "type": "Feature"}, {"geometry": {"coordinates": [12.511961, 41.883794], "type": "Point"}, "id": "E0002", "properties": {"balance_piloto": -36, "estacion_id": "E0002", "patinetes_iniciales": 21, "radio": 8.79583152331272, "servicio": "92.91 %", "slots": 23, "slots_referencia_todos_viajes": 40}, "type": "Feature"}, {"geometry": {"coordinates": [12.459639, 41.879723], "type": "Point"}, "id": "E0003", "properties": {"balance_piloto": -32, "estacion_id": "E0003", "patinetes_iniciales": 18, "radio": 8.582575694955839, "servicio": "93.07 %", "slots": 21, "slots_referencia_todos_viajes": 43}, "type": "Feature"}, {"geometry": {"coordinates": [12.501187, 41.90127], "type": "Point"}, "id": "E0004", "properties": {"balance_piloto": -30, "estacion_id": "E0004", "patinetes_iniciales": 25, "radio": 9.196152422706632, "servicio": "89.88 %", "slots": 27, "slots_referencia_todos_viajes": 48}, "type": "Feature"}, {"geometry": {"coordinates": [12.524133, 41.876447], "type": "Point"}, "id": "E0005", "properties": {"balance_piloto": -79, "estacion_id": "E0005", "patinetes_iniciales": 45, "radio": 10.782329983125269, "servicio": "88.12 %", "slots": 46, "slots_referencia_todos_viajes": 81}, "type": "Feature"}, {"geometry": {"coordinates": [12.484589, 41.844934], "type": "Point"}, "id": "E0006", "properties": {"balance_piloto": 19, "estacion_id": "E0006", "patinetes_iniciales": 3, "radio": 7.872983346207417, "servicio": "93.83 %", "slots": 15, "slots_referencia_todos_viajes": 25}, "type": "Feature"}, {"geometry": {"coordinates": [12.479414, 41.900593], "type": "Point"}, "id": "E0007", "properties": {"balance_piloto": 16, "estacion_id": "E0007", "patinetes_iniciales": 1, "radio": 8.69041575982343, "servicio": "96.91 %", "slots": 22, "slots_referencia_todos_viajes": 39}, "type": "Feature"}, {"geometry": {"coordinates": [12.474249, 41.878019], "type": "Point"}, "id": "E0008", "properties": {"balance_piloto": -22, "estacion_id": "E0008", "patinetes_iniciales": 17, "radio": 8.358898943540673, "servicio": "91.18 %", "slots": 19, "slots_referencia_todos_viajes": 33}, "type": "Feature"}, {"geometry": {"coordinates": [12.468438, 41.874477], "type": "Point"}, "id": "E0009", "properties": {"balance_piloto": -3, "estacion_id": "E0009", "patinetes_iniciales": 11, "radio": 7.872983346207417, "servicio": "92.26 %", "slots": 15, "slots_referencia_todos_viajes": 26}, "type": "Feature"}, {"geometry": {"coordinates": [12.471872, 41.888341], "type": "Point"}, "id": "E0010", "properties": {"balance_piloto": 41, "estacion_id": "E0010", "patinetes_iniciales": 1, "radio": 9.291502622129181, "servicio": "97.33 %", "slots": 28, "slots_referencia_todos_viajes": 49}, "type": "Feature"}, {"geometry": {"coordinates": [12.47424, 41.895137], "type": "Point"}, "id": "E0011", "properties": {"balance_piloto": 26, "estacion_id": "E0011", "patinetes_iniciales": 3, "radio": 8.69041575982343, "servicio": "96.35 %", "slots": 22, "slots_referencia_todos_viajes": 40}, "type": "Feature"}, {"geometry": {"coordinates": [12.458732, 41.883968], "type": "Point"}, "id": "E0012", "properties": {"balance_piloto": 34, "estacion_id": "E0012", "patinetes_iniciales": 2, "radio": 9.0, "servicio": "96.23 %", "slots": 25, "slots_referencia_todos_viajes": 44}, "type": "Feature"}, {"geometry": {"coordinates": [12.488375, 41.847155], "type": "Point"}, "id": "E0013", "properties": {"balance_piloto": -53, "estacion_id": "E0013", "patinetes_iniciales": 30, "radio": 9.477225575051662, "servicio": "87.92 %", "slots": 30, "slots_referencia_todos_viajes": 54}, "type": "Feature"}, {"geometry": {"coordinates": [12.48046, 41.905159], "type": "Point"}, "id": "E0014", "properties": {"balance_piloto": 51, "estacion_id": "E0014", "patinetes_iniciales": 0, "radio": 9.8309518948453, "servicio": "97.82 %", "slots": 34, "slots_referencia_todos_viajes": 60}, "type": "Feature"}, {"geometry": {"coordinates": [12.471806, 41.890851], "type": "Point"}, "id": "E0015", "properties": {"balance_piloto": -57, "estacion_id": "E0015", "patinetes_iniciales": 39, "radio": 10.557438524302, "servicio": "85.49 %", "slots": 43, "slots_referencia_todos_viajes": 75}, "type": "Feature"}, {"geometry": {"coordinates": [12.506242, 41.892568], "type": "Point"}, "id": "E0016", "properties": {"balance_piloto": -3, "estacion_id": "E0016", "patinetes_iniciales": 2, "radio": 8.123105625617661, "servicio": "90.00 %", "slots": 17, "slots_referencia_todos_viajes": 30}, "type": "Feature"}, {"geometry": {"coordinates": [12.507145, 41.886786], "type": "Point"}, "id": "E0017", "properties": {"balance_piloto": -44, "estacion_id": "E0017", "patinetes_iniciales": 26, "radio": 9.385164807134505, "servicio": "87.29 %", "slots": 29, "slots_referencia_todos_viajes": 50}, "type": "Feature"}, {"geometry": {"coordinates": [12.485697, 41.904109], "type": "Point"}, "id": "E0018", "properties": {"balance_piloto": 9, "estacion_id": "E0018", "patinetes_iniciales": 1, "radio": 8.47213595499958, "servicio": "92.94 %", "slots": 20, "slots_referencia_todos_viajes": 34}, "type": "Feature"}, {"geometry": {"coordinates": [12.469798, 41.907504], "type": "Point"}, "id": "E0019", "properties": {"balance_piloto": -8, "estacion_id": "E0019", "patinetes_iniciales": 7, "radio": 8.0, "servicio": "89.13 %", "slots": 16, "slots_referencia_todos_viajes": 27}, "type": "Feature"}, {"geometry": {"coordinates": [12.521275, 41.876919], "type": "Point"}, "id": "E0020", "properties": {"balance_piloto": -70, "estacion_id": "E0020", "patinetes_iniciales": 40, "radio": 10.403124237432849, "servicio": "85.23 %", "slots": 41, "slots_referencia_todos_viajes": 73}, "type": "Feature"}, {"geometry": {"coordinates": [12.477399, 41.895771], "type": "Point"}, "id": "E0021", "properties": {"balance_piloto": -65, "estacion_id": "E0021", "patinetes_iniciales": 38, "radio": 10.244997998398398, "servicio": "85.42 %", "slots": 39, "slots_referencia_todos_viajes": 68}, "type": "Feature"}, {"geometry": {"coordinates": [12.514655, 41.879595], "type": "Point"}, "id": "E0022", "properties": {"balance_piloto": 36, "estacion_id": "E0022", "patinetes_iniciales": 1, "radio": 9.099019513592784, "servicio": "96.22 %", "slots": 26, "slots_referencia_todos_viajes": 46}, "type": "Feature"}, {"geometry": {"coordinates": [12.479615, 41.854939], "type": "Point"}, "id": "E0023", "properties": {"balance_piloto": -37, "estacion_id": "E0023", "patinetes_iniciales": 22, "radio": 9.0, "servicio": "87.69 %", "slots": 25, "slots_referencia_todos_viajes": 43}, "type": "Feature"}, {"geometry": {"coordinates": [12.490726, 41.896434], "type": "Point"}, "id": "E0024", "properties": {"balance_piloto": -63, "estacion_id": "E0024", "patinetes_iniciales": 37, "radio": 10.164414002968975, "servicio": "85.30 %", "slots": 38, "slots_referencia_todos_viajes": 69}, "type": "Feature"}, {"geometry": {"coordinates": [12.520237, 41.87083], "type": "Point"}, "id": "E0025", "properties": {"balance_piloto": 22, "estacion_id": "E0025", "patinetes_iniciales": 1, "radio": 7.872983346207417, "servicio": "94.47 %", "slots": 15, "slots_referencia_todos_viajes": 25}, "type": "Feature"}, {"geometry": {"coordinates": [12.467727, 41.885164], "type": "Point"}, "id": "E0026", "properties": {"balance_piloto": -15, "estacion_id": "E0026", "patinetes_iniciales": 10, "radio": 7.3166247903554, "servicio": "90.80 %", "slots": 11, "slots_referencia_todos_viajes": 18}, "type": "Feature"}, {"geometry": {"coordinates": [12.482494, 41.895764], "type": "Point"}, "id": "E0027", "properties": {"balance_piloto": -51, "estacion_id": "E0027", "patinetes_iniciales": 29, "radio": 9.477225575051662, "servicio": "82.77 %", "slots": 30, "slots_referencia_todos_viajes": 53}, "type": "Feature"}, {"geometry": {"coordinates": [12.508073, 41.88144], "type": "Point"}, "id": "E0028", "properties": {"balance_piloto": 16, "estacion_id": "E0028", "patinetes_iniciales": 0, "radio": 7.60555127546399, "servicio": "93.81 %", "slots": 13, "slots_referencia_todos_viajes": 22}, "type": "Feature"}, {"geometry": {"coordinates": [12.51528, 41.922543], "type": "Point"}, "id": "E0029", "properties": {"balance_piloto": -56, "estacion_id": "E0029", "patinetes_iniciales": 32, "radio": 9.916079783099615, "servicio": "86.64 %", "slots": 35, "slots_referencia_todos_viajes": 61}, "type": "Feature"}, {"geometry": {"coordinates": [12.477473, 41.908596], "type": "Point"}, "id": "E0030", "properties": {"balance_piloto": 59, "estacion_id": "E0030", "patinetes_iniciales": 0, "radio": 9.916079783099615, "servicio": "98.00 %", "slots": 35, "slots_referencia_todos_viajes": 61}, "type": "Feature"}, {"geometry": {"coordinates": [12.516781, 41.874849], "type": "Point"}, "id": "E0031", "properties": {"balance_piloto": 33, "estacion_id": "E0031", "patinetes_iniciales": 2, "radio": 8.79583152331272, "servicio": "95.26 %", "slots": 23, "slots_referencia_todos_viajes": 41}, "type": "Feature"}, {"geometry": {"coordinates": [12.473532, 41.912867], "type": "Point"}, "id": "E0032", "properties": {"balance_piloto": -49, "estacion_id": "E0032", "patinetes_iniciales": 29, "radio": 9.567764362830022, "servicio": "83.60 %", "slots": 31, "slots_referencia_todos_viajes": 54}, "type": "Feature"}, {"geometry": {"coordinates": [12.486068, 41.883337], "type": "Point"}, "id": "E0033", "properties": {"balance_piloto": -16, "estacion_id": "E0033", "patinetes_iniciales": 10, "radio": 8.0, "servicio": "88.41 %", "slots": 16, "slots_referencia_todos_viajes": 27}, "type": "Feature"}, {"geometry": {"coordinates": [12.460754, 41.919411], "type": "Point"}, "id": "E0034", "properties": {"balance_piloto": -5, "estacion_id": "E0034", "patinetes_iniciales": 4, "radio": 7.60555127546399, "servicio": "84.82 %", "slots": 13, "slots_referencia_todos_viajes": 23}, "type": "Feature"}, {"geometry": {"coordinates": [12.456772, 41.910062], "type": "Point"}, "id": "E0035", "properties": {"balance_piloto": -57, "estacion_id": "E0035", "patinetes_iniciales": 33, "radio": 9.916079783099615, "servicio": "82.45 %", "slots": 35, "slots_referencia_todos_viajes": 62}, "type": "Feature"}, {"geometry": {"coordinates": [12.467465, 41.898734], "type": "Point"}, "id": "E0036", "properties": {"balance_piloto": -8, "estacion_id": "E0036", "patinetes_iniciales": 4, "radio": 7.741657386773941, "servicio": "86.85 %", "slots": 14, "slots_referencia_todos_viajes": 24}, "type": "Feature"}, {"geometry": {"coordinates": [12.523749, 41.881724], "type": "Point"}, "id": "E0037", "properties": {"balance_piloto": 12, "estacion_id": "E0037", "patinetes_iniciales": 7, "radio": 7.872983346207417, "servicio": "94.58 %", "slots": 15, "slots_referencia_todos_viajes": 26}, "type": "Feature"}, {"geometry": {"coordinates": [12.481368, 41.873274], "type": "Point"}, "id": "E0038", "properties": {"balance_piloto": -24, "estacion_id": "E0038", "patinetes_iniciales": 17, "radio": 8.123105625617661, "servicio": "85.45 %", "slots": 17, "slots_referencia_todos_viajes": 30}, "type": "Feature"}, {"geometry": {"coordinates": [12.507386, 41.877812], "type": "Point"}, "id": "E0039", "properties": {"balance_piloto": 39, "estacion_id": "E0039", "patinetes_iniciales": 0, "radio": 9.0, "servicio": "97.84 %", "slots": 25, "slots_referencia_todos_viajes": 43}, "type": "Feature"}, {"geometry": {"coordinates": [12.462101, 41.833087], "type": "Point"}, "id": "E0040", "properties": {"balance_piloto": 3, "estacion_id": "E0040", "patinetes_iniciales": 1, "radio": 6.82842712474619, "servicio": "83.50 %", "slots": 8, "slots_referencia_todos_viajes": 14}, "type": "Feature"}, {"geometry": {"coordinates": [12.519917, 41.911554], "type": "Point"}, "id": "E0041", "properties": {"balance_piloto": -47, "estacion_id": "E0041", "patinetes_iniciales": 28, "radio": 9.291502622129181, "servicio": "84.75 %", "slots": 28, "slots_referencia_todos_viajes": 50}, "type": "Feature"}, {"geometry": {"coordinates": [12.457292, 41.873343], "type": "Point"}, "id": "E0042", "properties": {"balance_piloto": -46, "estacion_id": "E0042", "patinetes_iniciales": 27, "radio": 9.291502622129181, "servicio": "86.76 %", "slots": 28, "slots_referencia_todos_viajes": 49}, "type": "Feature"}, {"geometry": {"coordinates": [12.500516, 41.89487], "type": "Point"}, "id": "E0043", "properties": {"balance_piloto": 2, "estacion_id": "E0043", "patinetes_iniciales": 5, "radio": 6.82842712474619, "servicio": "91.19 %", "slots": 8, "slots_referencia_todos_viajes": 13}, "type": "Feature"}, {"geometry": {"coordinates": [12.490209, 41.86751], "type": "Point"}, "id": "E0044", "properties": {"balance_piloto": 44, "estacion_id": "E0044", "patinetes_iniciales": 1, "radio": 9.196152422706632, "servicio": "95.93 %", "slots": 27, "slots_referencia_todos_viajes": 47}, "type": "Feature"}, {"geometry": {"coordinates": [12.521831, 41.88575], "type": "Point"}, "id": "E0045", "properties": {"balance_piloto": -28, "estacion_id": "E0045", "patinetes_iniciales": 19, "radio": 8.47213595499958, "servicio": "88.41 %", "slots": 20, "slots_referencia_todos_viajes": 36}, "type": "Feature"}, {"geometry": {"coordinates": [12.467852, 41.834966], "type": "Point"}, "id": "E0046", "properties": {"balance_piloto": -5, "estacion_id": "E0046", "patinetes_iniciales": 6, "radio": 7.3166247903554, "servicio": "86.60 %", "slots": 11, "slots_referencia_todos_viajes": 19}, "type": "Feature"}, {"geometry": {"coordinates": [12.466681, 41.9369], "type": "Point"}, "id": "E0047", "properties": {"balance_piloto": -21, "estacion_id": "E0047", "patinetes_iniciales": 18, "radio": 8.47213595499958, "servicio": "86.00 %", "slots": 20, "slots_referencia_todos_viajes": 35}, "type": "Feature"}, {"geometry": {"coordinates": [12.459875, 41.90613], "type": "Point"}, "id": "E0048", "properties": {"balance_piloto": -18, "estacion_id": "E0048", "patinetes_iniciales": 14, "radio": 7.741657386773941, "servicio": "85.64 %", "slots": 14, "slots_referencia_todos_viajes": 25}, "type": "Feature"}, {"geometry": {"coordinates": [12.498406, 41.909883], "type": "Point"}, "id": "E0049", "properties": {"balance_piloto": -16, "estacion_id": "E0049", "patinetes_iniciales": 11, "radio": 7.60555127546399, "servicio": "90.53 %", "slots": 13, "slots_referencia_todos_viajes": 23}, "type": "Feature"}, {"geometry": {"coordinates": [12.502391, 41.881347], "type": "Point"}, "id": "E0050", "properties": {"balance_piloto": -21, "estacion_id": "E0050", "patinetes_iniciales": 13, "radio": 7.872983346207417, "servicio": "91.67 %", "slots": 15, "slots_referencia_todos_viajes": 26}, "type": "Feature"}, {"geometry": {"coordinates": [12.527197, 41.873477], "type": "Point"}, "id": "E0051", "properties": {"balance_piloto": -9, "estacion_id": "E0051", "patinetes_iniciales": 7, "radio": 7.16227766016838, "servicio": "90.27 %", "slots": 10, "slots_referencia_todos_viajes": 17}, "type": "Feature"}, {"geometry": {"coordinates": [12.486104, 41.894458], "type": "Point"}, "id": "E0052", "properties": {"balance_piloto": -27, "estacion_id": "E0052", "patinetes_iniciales": 16, "radio": 8.123105625617661, "servicio": "88.54 %", "slots": 17, "slots_referencia_todos_viajes": 30}, "type": "Feature"}, {"geometry": {"coordinates": [12.480469, 41.889223], "type": "Point"}, "id": "E0053", "properties": {"balance_piloto": 13, "estacion_id": "E0053", "patinetes_iniciales": 0, "radio": 7.3166247903554, "servicio": "90.59 %", "slots": 11, "slots_referencia_todos_viajes": 19}, "type": "Feature"}, {"geometry": {"coordinates": [12.517863, 41.881895], "type": "Point"}, "id": "E0054", "properties": {"balance_piloto": -35, "estacion_id": "E0054", "patinetes_iniciales": 21, "radio": 8.582575694955839, "servicio": "86.53 %", "slots": 21, "slots_referencia_todos_viajes": 38}, "type": "Feature"}, {"geometry": {"coordinates": [12.47345, 41.90156], "type": "Point"}, "id": "E0055", "properties": {"balance_piloto": -10, "estacion_id": "E0055", "patinetes_iniciales": 6, "radio": 7.3166247903554, "servicio": "85.39 %", "slots": 11, "slots_referencia_todos_viajes": 19}, "type": "Feature"}, {"geometry": {"coordinates": [12.456071, 41.875126], "type": "Point"}, "id": "E0056", "properties": {"balance_piloto": 40, "estacion_id": "E0056", "patinetes_iniciales": 0, "radio": 8.79583152331272, "servicio": "96.69 %", "slots": 23, "slots_referencia_todos_viajes": 41}, "type": "Feature"}, {"geometry": {"coordinates": [12.520448, 41.889095], "type": "Point"}, "id": "E0057", "properties": {"balance_piloto": 58, "estacion_id": "E0057", "patinetes_iniciales": 1, "radio": 9.916079783099615, "servicio": "92.81 %", "slots": 35, "slots_referencia_todos_viajes": 61}, "type": "Feature"}, {"geometry": {"coordinates": [12.458355, 41.914654], "type": "Point"}, "id": "E0058", "properties": {"balance_piloto": 2, "estacion_id": "E0058", "patinetes_iniciales": 3, "radio": 6.82842712474619, "servicio": "89.09 %", "slots": 8, "slots_referencia_todos_viajes": 13}, "type": "Feature"}, {"geometry": {"coordinates": [12.474691, 41.823935], "type": "Point"}, "id": "E0059", "properties": {"balance_piloto": 54, "estacion_id": "E0059", "patinetes_iniciales": 0, "radio": 9.65685424949238, "servicio": "97.81 %", "slots": 32, "slots_referencia_todos_viajes": 56}, "type": "Feature"}, {"geometry": {"coordinates": [12.446031, 41.905548], "type": "Point"}, "id": "E0060", "properties": {"balance_piloto": 68, "estacion_id": "E0060", "patinetes_iniciales": 1, "radio": 10.403124237432849, "servicio": "96.06 %", "slots": 41, "slots_referencia_todos_viajes": 72}, "type": "Feature"}, {"geometry": {"coordinates": [12.454327, 41.897615], "type": "Point"}, "id": "E0061", "properties": {"balance_piloto": 3, "estacion_id": "E0061", "patinetes_iniciales": 3, "radio": 7.0, "servicio": "94.34 %", "slots": 9, "slots_referencia_todos_viajes": 16}, "type": "Feature"}, {"geometry": {"coordinates": [12.49946, 41.91898], "type": "Point"}, "id": "E0062", "properties": {"balance_piloto": 3, "estacion_id": "E0062", "patinetes_iniciales": 4, "radio": 7.16227766016838, "servicio": "92.45 %", "slots": 10, "slots_referencia_todos_viajes": 17}, "type": "Feature"}, {"geometry": {"coordinates": [12.461438, 41.926157], "type": "Point"}, "id": "E0063", "properties": {"balance_piloto": -21, "estacion_id": "E0063", "patinetes_iniciales": 14, "radio": 7.741657386773941, "servicio": "87.06 %", "slots": 14, "slots_referencia_todos_viajes": 27}, "type": "Feature"}, {"geometry": {"coordinates": [12.467292, 41.865012], "type": "Point"}, "id": "E0064", "properties": {"balance_piloto": -8, "estacion_id": "E0064", "patinetes_iniciales": 7, "radio": 7.0, "servicio": "86.42 %", "slots": 9, "slots_referencia_todos_viajes": 16}, "type": "Feature"}, {"geometry": {"coordinates": [12.467506, 41.932146], "type": "Point"}, "id": "E0065", "properties": {"balance_piloto": 0, "estacion_id": "E0065", "patinetes_iniciales": 3, "radio": 7.3166247903554, "servicio": "91.77 %", "slots": 11, "slots_referencia_todos_viajes": 19}, "type": "Feature"}, {"geometry": {"coordinates": [12.516151, 41.891067], "type": "Point"}, "id": "E0066", "properties": {"balance_piloto": 18, "estacion_id": "E0066", "patinetes_iniciales": 2, "radio": 7.741657386773941, "servicio": "96.64 %", "slots": 14, "slots_referencia_todos_viajes": 24}, "type": "Feature"}, {"geometry": {"coordinates": [12.500818, 41.889814], "type": "Point"}, "id": "E0067", "properties": {"balance_piloto": 19, "estacion_id": "E0067", "patinetes_iniciales": 1, "radio": 7.741657386773941, "servicio": "97.97 %", "slots": 14, "slots_referencia_todos_viajes": 24}, "type": "Feature"}, {"geometry": {"coordinates": [12.485276, 41.878019], "type": "Point"}, "id": "E0068", "properties": {"balance_piloto": 5, "estacion_id": "E0068", "patinetes_iniciales": 1, "radio": 7.16227766016838, "servicio": "92.16 %", "slots": 10, "slots_referencia_todos_viajes": 17}, "type": "Feature"}, {"geometry": {"coordinates": [12.496769, 41.897565], "type": "Point"}, "id": "E0069", "properties": {"balance_piloto": -4, "estacion_id": "E0069", "patinetes_iniciales": 3, "radio": 6.82842712474619, "servicio": "87.26 %", "slots": 8, "slots_referencia_todos_viajes": 13}, "type": "Feature"}, {"geometry": {"coordinates": [12.44959, 41.874427], "type": "Point"}, "id": "E0070", "properties": {"balance_piloto": 9, "estacion_id": "E0070", "patinetes_iniciales": 1, "radio": 7.16227766016838, "servicio": "93.75 %", "slots": 10, "slots_referencia_todos_viajes": 17}, "type": "Feature"}, {"geometry": {"coordinates": [12.528456, 41.878091], "type": "Point"}, "id": "E0071", "properties": {"balance_piloto": 18, "estacion_id": "E0071", "patinetes_iniciales": 0, "radio": 7.3166247903554, "servicio": "96.40 %", "slots": 11, "slots_referencia_todos_viajes": 19}, "type": "Feature"}, {"geometry": {"coordinates": [12.478405, 41.87261], "type": "Point"}, "id": "E0072", "properties": {"balance_piloto": -2, "estacion_id": "E0072", "patinetes_iniciales": 2, "radio": 7.0, "servicio": "88.51 %", "slots": 9, "slots_referencia_todos_viajes": 16}, "type": "Feature"}, {"geometry": {"coordinates": [12.453959, 41.879026], "type": "Point"}, "id": "E0073", "properties": {"balance_piloto": -8, "estacion_id": "E0073", "patinetes_iniciales": 9, "radio": 7.3166247903554, "servicio": "90.73 %", "slots": 11, "slots_referencia_todos_viajes": 19}, "type": "Feature"}, {"geometry": {"coordinates": [12.477627, 41.880737], "type": "Point"}, "id": "E0074", "properties": {"balance_piloto": 0, "estacion_id": "E0074", "patinetes_iniciales": 5, "radio": 6.645751311064591, "servicio": "90.21 %", "slots": 7, "slots_referencia_todos_viajes": 11}, "type": "Feature"}, {"geometry": {"coordinates": [12.481377, 41.924977], "type": "Point"}, "id": "E0075", "properties": {"balance_piloto": 19, "estacion_id": "E0075", "patinetes_iniciales": 1, "radio": 7.60555127546399, "servicio": "95.35 %", "slots": 13, "slots_referencia_todos_viajes": 22}, "type": "Feature"}, {"geometry": {"coordinates": [12.503107, 41.913644], "type": "Point"}, "id": "E0076", "properties": {"balance_piloto": 24, "estacion_id": "E0076", "patinetes_iniciales": 0, "radio": 7.872983346207417, "servicio": "94.31 %", "slots": 15, "slots_referencia_todos_viajes": 26}, "type": "Feature"}, {"geometry": {"coordinates": [12.465049, 41.910989], "type": "Point"}, "id": "E0077", "properties": {"balance_piloto": -17, "estacion_id": "E0077", "patinetes_iniciales": 11, "radio": 7.741657386773941, "servicio": "85.31 %", "slots": 14, "slots_referencia_todos_viajes": 24}, "type": "Feature"}, {"geometry": {"coordinates": [12.509022, 41.87395], "type": "Point"}, "id": "E0078", "properties": {"balance_piloto": -48, "estacion_id": "E0078", "patinetes_iniciales": 29, "radio": 9.477225575051662, "servicio": "82.28 %", "slots": 30, "slots_referencia_todos_viajes": 53}, "type": "Feature"}, {"geometry": {"coordinates": [12.507737, 41.915259], "type": "Point"}, "id": "E0079", "properties": {"balance_piloto": 9, "estacion_id": "E0079", "patinetes_iniciales": 2, "radio": 7.3166247903554, "servicio": "92.00 %", "slots": 11, "slots_referencia_todos_viajes": 19}, "type": "Feature"}, {"geometry": {"coordinates": [12.447463, 41.909079], "type": "Point"}, "id": "E0080", "properties": {"balance_piloto": -66, "estacion_id": "E0080", "patinetes_iniciales": 38, "radio": 10.164414002968975, "servicio": "76.54 %", "slots": 38, "slots_referencia_todos_viajes": 68}, "type": "Feature"}, {"geometry": {"coordinates": [12.532034, 41.875509], "type": "Point"}, "id": "E0081", "properties": {"balance_piloto": 42, "estacion_id": "E0081", "patinetes_iniciales": 0, "radio": 9.0, "servicio": "97.20 %", "slots": 25, "slots_referencia_todos_viajes": 43}, "type": "Feature"}, {"geometry": {"coordinates": [12.500757, 41.862507], "type": "Point"}, "id": "E0082", "properties": {"balance_piloto": 3, "estacion_id": "E0082", "patinetes_iniciales": 3, "radio": 7.0, "servicio": "93.60 %", "slots": 9, "slots_referencia_todos_viajes": 15}, "type": "Feature"}, {"geometry": {"coordinates": [12.521478, 41.919791], "type": "Point"}, "id": "E0083", "properties": {"balance_piloto": 15, "estacion_id": "E0083", "patinetes_iniciales": 2, "radio": 7.464101615137754, "servicio": "94.12 %", "slots": 12, "slots_referencia_todos_viajes": 21}, "type": "Feature"}, {"geometry": {"coordinates": [12.473828, 41.857325], "type": "Point"}, "id": "E0084", "properties": {"balance_piloto": 30, "estacion_id": "E0084", "patinetes_iniciales": 1, "radio": 8.47213595499958, "servicio": "95.41 %", "slots": 20, "slots_referencia_todos_viajes": 35}, "type": "Feature"}, {"geometry": {"coordinates": [12.492258, 41.923958], "type": "Point"}, "id": "E0085", "properties": {"balance_piloto": -8, "estacion_id": "E0085", "patinetes_iniciales": 7, "radio": 7.0, "servicio": "87.40 %", "slots": 9, "slots_referencia_todos_viajes": 16}, "type": "Feature"}, {"geometry": {"coordinates": [12.486247, 41.864972], "type": "Point"}, "id": "E0086", "properties": {"balance_piloto": -17, "estacion_id": "E0086", "patinetes_iniciales": 10, "radio": 7.464101615137754, "servicio": "90.00 %", "slots": 12, "slots_referencia_todos_viajes": 20}, "type": "Feature"}, {"geometry": {"coordinates": [12.462901, 41.902221], "type": "Point"}, "id": "E0087", "properties": {"balance_piloto": -21, "estacion_id": "E0087", "patinetes_iniciales": 13, "radio": 8.0, "servicio": "75.57 %", "slots": 16, "slots_referencia_todos_viajes": 27}, "type": "Feature"}, {"geometry": {"coordinates": [12.452952, 41.913119], "type": "Point"}, "id": "E0088", "properties": {"balance_piloto": 29, "estacion_id": "E0088", "patinetes_iniciales": 2, "radio": 8.47213595499958, "servicio": "96.23 %", "slots": 20, "slots_referencia_todos_viajes": 34}, "type": "Feature"}, {"geometry": {"coordinates": [12.503902, 41.906094], "type": "Point"}, "id": "E0089", "properties": {"balance_piloto": 7, "estacion_id": "E0089", "patinetes_iniciales": 0, "radio": 6.82842712474619, "servicio": "92.31 %", "slots": 8, "slots_referencia_todos_viajes": 13}, "type": "Feature"}, {"geometry": {"coordinates": [12.51516, 41.886575], "type": "Point"}, "id": "E0090", "properties": {"balance_piloto": -22, "estacion_id": "E0090", "patinetes_iniciales": 13, "radio": 7.60555127546399, "servicio": "86.92 %", "slots": 13, "slots_referencia_todos_viajes": 23}, "type": "Feature"}, {"geometry": {"coordinates": [12.507994, 41.921508], "type": "Point"}, "id": "E0091", "properties": {"balance_piloto": -19, "estacion_id": "E0091", "patinetes_iniciales": 11, "radio": 7.60555127546399, "servicio": "88.10 %", "slots": 13, "slots_referencia_todos_viajes": 23}, "type": "Feature"}, {"geometry": {"coordinates": [12.464401, 41.88297], "type": "Point"}, "id": "E0092", "properties": {"balance_piloto": 19, "estacion_id": "E0092", "patinetes_iniciales": 2, "radio": 8.0, "servicio": "95.28 %", "slots": 16, "slots_referencia_todos_viajes": 27}, "type": "Feature"}, {"geometry": {"coordinates": [12.48607, 41.855769], "type": "Point"}, "id": "E0093", "properties": {"balance_piloto": 9, "estacion_id": "E0093", "patinetes_iniciales": 1, "radio": 6.82842712474619, "servicio": "91.82 %", "slots": 8, "slots_referencia_todos_viajes": 13}, "type": "Feature"}, {"geometry": {"coordinates": [12.463205, 41.875383], "type": "Point"}, "id": "E0094", "properties": {"balance_piloto": 20, "estacion_id": "E0094", "patinetes_iniciales": 1, "radio": 7.60555127546399, "servicio": "96.12 %", "slots": 13, "slots_referencia_todos_viajes": 23}, "type": "Feature"}, {"geometry": {"coordinates": [12.463299, 41.946432], "type": "Point"}, "id": "E0095", "properties": {"balance_piloto": 8, "estacion_id": "E0095", "patinetes_iniciales": 2, "radio": 6.82842712474619, "servicio": "93.58 %", "slots": 8, "slots_referencia_todos_viajes": 13}, "type": "Feature"}, {"geometry": {"coordinates": [12.450565, 41.870487], "type": "Point"}, "id": "E0096", "properties": {"balance_piloto": -26, "estacion_id": "E0096", "patinetes_iniciales": 15, "radio": 8.242640687119284, "servicio": "82.26 %", "slots": 18, "slots_referencia_todos_viajes": 31}, "type": "Feature"}, {"geometry": {"coordinates": [12.464627, 41.869478], "type": "Point"}, "id": "E0097", "properties": {"balance_piloto": -21, "estacion_id": "E0097", "patinetes_iniciales": 14, "radio": 7.872983346207417, "servicio": "85.83 %", "slots": 15, "slots_referencia_todos_viajes": 27}, "type": "Feature"}, {"geometry": {"coordinates": [12.493586, 41.901849], "type": "Point"}, "id": "E0098", "properties": {"balance_piloto": 1, "estacion_id": "E0098", "patinetes_iniciales": 9, "radio": 7.60555127546399, "servicio": "86.11 %", "slots": 13, "slots_referencia_todos_viajes": 22}, "type": "Feature"}, {"geometry": {"coordinates": [12.466353, 41.879793], "type": "Point"}, "id": "E0099", "properties": {"balance_piloto": 6, "estacion_id": "E0099", "patinetes_iniciales": 1, "radio": 6.82842712474619, "servicio": "92.38 %", "slots": 8, "slots_referencia_todos_viajes": 14}, "type": "Feature"}, {"geometry": {"coordinates": [12.525738, 41.869841], "type": "Point"}, "id": "E0100", "properties": {"balance_piloto": 48, "estacion_id": "E0100", "patinetes_iniciales": 0, "radio": 9.291502622129181, "servicio": "95.24 %", "slots": 28, "slots_referencia_todos_viajes": 49}, "type": "Feature"}, {"geometry": {"coordinates": [12.49035, 41.908295], "type": "Point"}, "id": "E0101", "properties": {"balance_piloto": 15, "estacion_id": "E0101", "patinetes_iniciales": 2, "radio": 7.464101615137754, "servicio": "91.92 %", "slots": 12, "slots_referencia_todos_viajes": 21}, "type": "Feature"}, {"geometry": {"coordinates": [12.484815, 41.869103], "type": "Point"}, "id": "E0102", "properties": {"balance_piloto": -4, "estacion_id": "E0102", "patinetes_iniciales": 2, "radio": 7.3166247903554, "servicio": "83.33 %", "slots": 11, "slots_referencia_todos_viajes": 18}, "type": "Feature"}, {"geometry": {"coordinates": [12.467084, 41.894326], "type": "Point"}, "id": "E0103", "properties": {"balance_piloto": 15, "estacion_id": "E0103", "patinetes_iniciales": 0, "radio": 7.0, "servicio": "95.88 %", "slots": 9, "slots_referencia_todos_viajes": 16}, "type": "Feature"}, {"geometry": {"coordinates": [12.466523, 41.832425], "type": "Point"}, "id": "E0104", "properties": {"balance_piloto": -46, "estacion_id": "E0104", "patinetes_iniciales": 26, "radio": 9.196152422706632, "servicio": "77.78 %", "slots": 27, "slots_referencia_todos_viajes": 47}, "type": "Feature"}, {"geometry": {"coordinates": [12.474343, 41.910128], "type": "Point"}, "id": "E0105", "properties": {"balance_piloto": -13, "estacion_id": "E0105", "patinetes_iniciales": 11, "radio": 7.464101615137754, "servicio": "83.49 %", "slots": 12, "slots_referencia_todos_viajes": 22}, "type": "Feature"}, {"geometry": {"coordinates": [12.474755, 41.904471], "type": "Point"}, "id": "E0106", "properties": {"balance_piloto": 22, "estacion_id": "E0106", "patinetes_iniciales": 1, "radio": 8.123105625617661, "servicio": "97.80 %", "slots": 17, "slots_referencia_todos_viajes": 30}, "type": "Feature"}, {"geometry": {"coordinates": [12.472486, 41.944678], "type": "Point"}, "id": "E0107", "properties": {"balance_piloto": 14, "estacion_id": "E0107", "patinetes_iniciales": 1, "radio": 7.464101615137754, "servicio": "94.74 %", "slots": 12, "slots_referencia_todos_viajes": 20}, "type": "Feature"}, {"geometry": {"coordinates": [12.483206, 41.848431], "type": "Point"}, "id": "E0108", "properties": {"balance_piloto": 19, "estacion_id": "E0108", "patinetes_iniciales": 2, "radio": 8.0, "servicio": "95.60 %", "slots": 16, "slots_referencia_todos_viajes": 27}, "type": "Feature"}, {"geometry": {"coordinates": [12.465651, 41.915229], "type": "Point"}, "id": "E0109", "properties": {"balance_piloto": -19, "estacion_id": "E0109", "patinetes_iniciales": 13, "radio": 7.872983346207417, "servicio": "84.11 %", "slots": 15, "slots_referencia_todos_viajes": 26}, "type": "Feature"}, {"geometry": {"coordinates": [12.512516, 41.895396], "type": "Point"}, "id": "E0110", "properties": {"balance_piloto": 37, "estacion_id": "E0110", "patinetes_iniciales": 1, "radio": 8.69041575982343, "servicio": "94.74 %", "slots": 22, "slots_referencia_todos_viajes": 39}, "type": "Feature"}, {"geometry": {"coordinates": [12.495377, 41.905329], "type": "Point"}, "id": "E0111", "properties": {"balance_piloto": 32, "estacion_id": "E0111", "patinetes_iniciales": 1, "radio": 8.47213595499958, "servicio": "94.81 %", "slots": 20, "slots_referencia_todos_viajes": 34}, "type": "Feature"}, {"geometry": {"coordinates": [12.444833, 41.911228], "type": "Point"}, "id": "E0112", "properties": {"balance_piloto": 26, "estacion_id": "E0112", "patinetes_iniciales": 0, "radio": 8.0, "servicio": "93.59 %", "slots": 16, "slots_referencia_todos_viajes": 27}, "type": "Feature"}, {"geometry": {"coordinates": [12.514987, 41.871041], "type": "Point"}, "id": "E0113", "properties": {"balance_piloto": 23, "estacion_id": "E0113", "patinetes_iniciales": 0, "radio": 7.872983346207417, "servicio": "88.46 %", "slots": 15, "slots_referencia_todos_viajes": 26}, "type": "Feature"}, {"geometry": {"coordinates": [12.525127, 41.912146], "type": "Point"}, "id": "E0114", "properties": {"balance_piloto": 28, "estacion_id": "E0114", "patinetes_iniciales": 0, "radio": 8.123105625617661, "servicio": "95.77 %", "slots": 17, "slots_referencia_todos_viajes": 30}, "type": "Feature"}, {"geometry": {"coordinates": [12.469784, 41.923262], "type": "Point"}, "id": "E0115", "properties": {"balance_piloto": 8, "estacion_id": "E0115", "patinetes_iniciales": 1, "radio": 6.82842712474619, "servicio": "97.50 %", "slots": 8, "slots_referencia_todos_viajes": 14}, "type": "Feature"}, {"geometry": {"coordinates": [12.47242, 41.82999], "type": "Point"}, "id": "E0116", "properties": {"balance_piloto": -7, "estacion_id": "E0116", "patinetes_iniciales": 4, "radio": 6.645751311064591, "servicio": "88.24 %", "slots": 7, "slots_referencia_todos_viajes": 11}, "type": "Feature"}, {"geometry": {"coordinates": [12.512381, 41.904405], "type": "Point"}, "id": "E0117", "properties": {"balance_piloto": -8, "estacion_id": "E0117", "patinetes_iniciales": 6, "radio": 6.645751311064591, "servicio": "85.88 %", "slots": 7, "slots_referencia_todos_viajes": 13}, "type": "Feature"}, {"geometry": {"coordinates": [12.446757, 41.877802], "type": "Point"}, "id": "E0118", "properties": {"balance_piloto": 43, "estacion_id": "E0118", "patinetes_iniciales": 0, "radio": 9.0, "servicio": "93.22 %", "slots": 25, "slots_referencia_todos_viajes": 43}, "type": "Feature"}, {"geometry": {"coordinates": [12.500125, 41.921596], "type": "Point"}, "id": "E0119", "properties": {"balance_piloto": 23, "estacion_id": "E0119", "patinetes_iniciales": 0, "radio": 7.872983346207417, "servicio": "94.20 %", "slots": 15, "slots_referencia_todos_viajes": 25}, "type": "Feature"}, {"geometry": {"coordinates": [12.490805, 41.860678], "type": "Point"}, "id": "E0120", "properties": {"balance_piloto": 28, "estacion_id": "E0120", "patinetes_iniciales": 0, "radio": 8.0, "servicio": "92.31 %", "slots": 16, "slots_referencia_todos_viajes": 28}, "type": "Feature"}, {"geometry": {"coordinates": [12.488421, 41.874857], "type": "Point"}, "id": "E0121", "properties": {"balance_piloto": 15, "estacion_id": "E0121", "patinetes_iniciales": 1, "radio": 7.464101615137754, "servicio": "91.43 %", "slots": 12, "slots_referencia_todos_viajes": 20}, "type": "Feature"}, {"geometry": {"coordinates": [12.472026, 41.863657], "type": "Point"}, "id": "E0122", "properties": {"balance_piloto": 22, "estacion_id": "E0122", "patinetes_iniciales": 2, "radio": 8.0, "servicio": "95.38 %", "slots": 16, "slots_referencia_todos_viajes": 27}, "type": "Feature"}, {"geometry": {"coordinates": [12.524766, 41.929948], "type": "Point"}, "id": "E0123", "properties": {"balance_piloto": 15, "estacion_id": "E0123", "patinetes_iniciales": 0, "radio": 7.16227766016838, "servicio": "100.00 %", "slots": 10, "slots_referencia_todos_viajes": 17}, "type": "Feature"}, {"geometry": {"coordinates": [12.493804, 41.912941], "type": "Point"}, "id": "E0124", "properties": {"balance_piloto": 18, "estacion_id": "E0124", "patinetes_iniciales": 0, "radio": 7.60555127546399, "servicio": "93.94 %", "slots": 13, "slots_referencia_todos_viajes": 22}, "type": "Feature"}, {"geometry": {"coordinates": [12.512795, 41.91054], "type": "Point"}, "id": "E0125", "properties": {"balance_piloto": -19, "estacion_id": "E0125", "patinetes_iniciales": 11, "radio": 7.3166247903554, "servicio": "84.34 %", "slots": 11, "slots_referencia_todos_viajes": 21}, "type": "Feature"}, {"geometry": {"coordinates": [12.517972, 41.934077], "type": "Point"}, "id": "E0126", "properties": {"balance_piloto": 14, "estacion_id": "E0126", "patinetes_iniciales": 0, "radio": 6.82842712474619, "servicio": "96.92 %", "slots": 8, "slots_referencia_todos_viajes": 14}, "type": "Feature"}, {"geometry": {"coordinates": [12.498027, 41.853661], "type": "Point"}, "id": "E0127", "properties": {"balance_piloto": 23, "estacion_id": "E0127", "patinetes_iniciales": 0, "radio": 7.60555127546399, "servicio": "98.33 %", "slots": 13, "slots_referencia_todos_viajes": 23}, "type": "Feature"}, {"geometry": {"coordinates": [12.477546, 41.884211], "type": "Point"}, "id": "E0128", "properties": {"balance_piloto": 11, "estacion_id": "E0128", "patinetes_iniciales": 1, "radio": 7.0, "servicio": "98.46 %", "slots": 9, "slots_referencia_todos_viajes": 15}, "type": "Feature"}, {"geometry": {"coordinates": [12.508685, 41.926588], "type": "Point"}, "id": "E0129", "properties": {"balance_piloto": 14, "estacion_id": "E0129", "patinetes_iniciales": 1, "radio": 7.3166247903554, "servicio": "88.89 %", "slots": 11, "slots_referencia_todos_viajes": 18}, "type": "Feature"}, {"geometry": {"coordinates": [12.485204, 41.928091], "type": "Point"}, "id": "E0130", "properties": {"balance_piloto": 12, "estacion_id": "E0130", "patinetes_iniciales": 0, "radio": 6.82842712474619, "servicio": "90.32 %", "slots": 8, "slots_referencia_todos_viajes": 14}, "type": "Feature"}, {"geometry": {"coordinates": [12.442768, 41.896312], "type": "Point"}, "id": "E0131", "properties": {"balance_piloto": 7, "estacion_id": "E0131", "patinetes_iniciales": 1, "radio": 6.449489742783178, "servicio": "93.55 %", "slots": 6, "slots_referencia_todos_viajes": 10}, "type": "Feature"}, {"geometry": {"coordinates": [12.513626, 41.917532], "type": "Point"}, "id": "E0132", "properties": {"balance_piloto": 1, "estacion_id": "E0132", "patinetes_iniciales": 1, "radio": 6.449489742783178, "servicio": "84.38 %", "slots": 6, "slots_referencia_todos_viajes": 10}, "type": "Feature"}, {"geometry": {"coordinates": [12.514848, 41.927812], "type": "Point"}, "id": "E0133", "properties": {"balance_piloto": -17, "estacion_id": "E0133", "patinetes_iniciales": 11, "radio": 7.3166247903554, "servicio": "82.19 %", "slots": 11, "slots_referencia_todos_viajes": 21}, "type": "Feature"}, {"geometry": {"coordinates": [12.471617, 41.918924], "type": "Point"}, "id": "E0134", "properties": {"balance_piloto": 6, "estacion_id": "E0134", "patinetes_iniciales": 0, "radio": 6.0, "servicio": "91.80 %", "slots": 4, "slots_referencia_todos_viajes": 7}, "type": "Feature"}, {"geometry": {"coordinates": [12.475521, 41.850747], "type": "Point"}, "id": "E0135", "properties": {"balance_piloto": 0, "estacion_id": "E0135", "patinetes_iniciales": 5, "radio": 6.82842712474619, "servicio": "90.32 %", "slots": 8, "slots_referencia_todos_viajes": 14}, "type": "Feature"}, {"geometry": {"coordinates": [12.478672, 41.82773], "type": "Point"}, "id": "E0136", "properties": {"balance_piloto": -12, "estacion_id": "E0136", "patinetes_iniciales": 8, "radio": 7.0, "servicio": "77.78 %", "slots": 9, "slots_referencia_todos_viajes": 17}, "type": "Feature"}, {"geometry": {"coordinates": [12.512425, 41.933308], "type": "Point"}, "id": "E0137", "properties": {"balance_piloto": 21, "estacion_id": "E0137", "patinetes_iniciales": 0, "radio": 7.464101615137754, "servicio": "93.18 %", "slots": 12, "slots_referencia_todos_viajes": 21}, "type": "Feature"}, {"geometry": {"coordinates": [12.519292, 41.929948], "type": "Point"}, "id": "E0138", "properties": {"balance_piloto": 4, "estacion_id": "E0138", "patinetes_iniciales": 0, "radio": 6.449489742783178, "servicio": "94.23 %", "slots": 6, "slots_referencia_todos_viajes": 10}, "type": "Feature"}, {"geometry": {"coordinates": [12.518144, 41.907465], "type": "Point"}, "id": "E0139", "properties": {"balance_piloto": 18, "estacion_id": "E0139", "patinetes_iniciales": 2, "radio": 7.872983346207417, "servicio": "88.10 %", "slots": 15, "slots_referencia_todos_viajes": 25}, "type": "Feature"}, {"geometry": {"coordinates": [12.490832, 41.852526], "type": "Point"}, "id": "E0140", "properties": {"balance_piloto": -13, "estacion_id": "E0140", "patinetes_iniciales": 9, "radio": 7.16227766016838, "servicio": "85.19 %", "slots": 10, "slots_referencia_todos_viajes": 17}, "type": "Feature"}], "type": "FeatureCollection"});
+
+
+
+    geo_json_9314448d891131811f66fe5fac26e9a2.bindTooltip(
+    function(layer){
+    let div = L.DomUtil.create('div');
+
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["estacion_id", "slots"];
+    let aliases = ["Estaci\u00f3n", "Slots"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i].toLocaleString()}</th>
+
+            <td>${handleObject(layer.feature.properties[v]).toLocaleString()}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+
+    return div
+    }
+    ,{
+  "sticky": false,
+  "className": "foliumtooltip",
+});
+
+
+    geo_json_9314448d891131811f66fe5fac26e9a2.bindPopup(
+    function(layer){
+    let div = L.DomUtil.create('div');
+
+    let handleObject = feature => {
+        if (feature === null) {
+            return '';
+        } else if (typeof(feature)=='object') {
+            return JSON.stringify(feature);
+        } else {
+            return feature;
+        }
+    }
+    let fields = ["estacion_id", "slots", "patinetes_iniciales", "servicio", "balance_piloto", "slots_referencia_todos_viajes"];
+    let aliases = ["Estaci\u00f3n", "Slots propuestos", "Patinetes iniciales", "Servicio en el piloto", "Balance de viajes del piloto", "Slots para atender todos los viajes"];
+    let table = '<table>' +
+        String(
+        fields.map(
+        (v,i)=>
+        `<tr>
+            <th>${aliases[i].toLocaleString()}</th>
+
+            <td>${handleObject(layer.feature.properties[v]).toLocaleString()}</td>
+        </tr>`).join(''))
+    +'</table>';
+    div.innerHTML=table;
+
+    return div
+    }
+    ,{
+  "maxWidth": 380,
+  "className": "foliumpopup",
+});
+
+
+            geo_json_9314448d891131811f66fe5fac26e9a2.addTo(map_9d4f017a237e5596986472ad3b06d7a2);
+
+
+            var geo_json_9314448d891131811f66fe5fac26e9a2searchControl = new L.Control.Search({
+                layer: geo_json_9314448d891131811f66fe5fac26e9a2,
+
+                propertyName: 'estacion_id',
+
+                collapsed: false,
+                textPlaceholder: 'Buscar estación (E0001)',
+                position:'topright',
+
+                initial: false,
+
+                zoom: 16,
+
+                hideMarkerOnCollapse: true
+
+                });
+                geo_json_9314448d891131811f66fe5fac26e9a2searchControl.on('search:locationfound', function(e) {
+                    geo_json_9314448d891131811f66fe5fac26e9a2.setStyle(function(feature){
+                        return feature.properties.style
+                    })
+
+                    e.layer.setStyle({
+  "marker": false,
+});
+
+                    if(e.layer._popup)
+                        e.layer.openPopup();
+                })
+                geo_json_9314448d891131811f66fe5fac26e9a2searchControl.on('search:collapsed', function(e) {
+                        geo_json_9314448d891131811f66fe5fac26e9a2.setStyle(function(feature){
+                            return feature.properties.style
+                    });
+                });
+            map_9d4f017a237e5596986472ad3b06d7a2.addControl( geo_json_9314448d891131811f66fe5fac26e9a2searchControl );
+
+
+
+            L.control.fullscreen(
+                {
+  "position": "topleft",
+  "title": "Pantalla completa",
+  "titleCancel": "Salir de pantalla completa",
+  "forceSeparateButton": false,
+}
+            ).addTo(map_9d4f017a237e5596986472ad3b06d7a2);
+
+
+            map_9d4f017a237e5596986472ad3b06d7a2.fitBounds(
+                [[41.823935, 12.442768], [41.946432, 12.532034]],
+                {"padding": [25, 25]}
+            );
+
+</script>
+</html>
