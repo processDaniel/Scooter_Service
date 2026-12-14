@@ -4,6 +4,8 @@
 
 # os: para crear la carpeta de resultados
 import os
+# numpy: para calcular el percentil
+import numpy as np
 # pandas: para leer y escribir tablas
 import pandas as pd
 
@@ -181,3 +183,59 @@ if diferencia_kWh > 0.000001:
 if tabla_viajes.sum().sum() != len(viajes_originales):
     raise ValueError("La tabla no tiene todos los viajes")
 print("Correcto: la tabla contiene toda la energía y todos los viajes")
+
+
+# ---------------------------------------------------------------------------
+# PASO 5. ENERGÍA DE DISEÑO DE CADA ESTACIÓN = PERCENTIL 95 DE SU ENERGÍA DIARIA
+# ---------------------------------------------------------------------------
+
+# Percentil que usamos para dimensionar (SUPUESTO nuestro)
+PERCENTIL = 95
+
+# Creamos una tabla con una fila por estación
+diseno = pd.DataFrame(index=tabla.index)
+# Media de los 28 días (axis=1 significa "a lo largo de la fila")
+diseno["media_kWh"] = tabla.mean(axis=1)
+# Percentil 95 de los 28 días. method="linear" es el que numpy usa por defecto:
+# con 28 días ordenados de menor a mayor, cae entre el 26.º y el 27.º:
+#   p95 = día26 + 0,65 x (día27 - día26)
+diseno["p95_kWh"] = np.percentile(tabla, PERCENTIL, axis=1, method="linear")
+# Día con más energía de los 28
+diseno["maximo_kWh"] = tabla.max(axis=1)
+
+# Cuánto le falta cada día a cada estación si solo pudiera reponer su p95:
+# restamos el p95 a cada fila y, si sale negativo (sobra energía), ponemos 0
+deficit = tabla.sub(diseno["p95_kWh"], axis=0).clip(lower=0)
+# Número de días que se quedan por encima del p95
+diseno["dias_sobre_p95"] = (deficit > 0).sum(axis=1)
+# Parte de la energía del mes que quedaría sin cubrir, en %
+diseno["energia_sin_cubrir_pct"] = 100 * deficit.sum(axis=1) / tabla.sum(axis=1)
+
+# Ordenamos de mayor a menor p95: la primera es la estación de diseño
+diseno = diseno.sort_values("p95_kWh", ascending=False)
+
+# Para comparar p95 y máximo dividimos uno entre otro, solo en las estaciones
+# con p95 mayor que 0 (no se puede dividir entre 0)
+con_p95 = diseno[diseno["p95_kWh"] > 0]
+# Cuántas veces mayor es el máximo que el p95
+maximo_entre_p95 = con_p95["maximo_kWh"] / con_p95["p95_kWh"]
+# Cuántas veces mayor es el p95 que la media
+p95_entre_media = con_p95["p95_kWh"] / con_p95["media_kWh"]
+
+# Mostramos los resultados
+print()
+print("PASO 5. Energía de diseño (percentil", PERCENTIL, "de la energía diaria)")
+print("Las 5 estaciones con el percentil 95 más alto:")
+print(diseno.head(5).round(3).to_string())
+print("Estación de diseño:", diseno.index[0])
+print("Estaciones con percentil 95 igual a 0:", list(diseno.index[diseno["p95_kWh"] == 0]))
+print("Estaciones según sus días por encima del p95:", diseno["dias_sobre_p95"].value_counts().to_dict())
+print("p95 / media, en la estación mediana:", round(p95_entre_media.median(), 2))
+print("máximo / p95, en la estación mediana:", round(maximo_entre_p95.median(), 2))
+print("Estaciones en las que el máximo supera al p95 en menos de un 5 %:", (maximo_entre_p95 < 1.05).sum())
+print("Suma de todas las estaciones (kWh/día):")
+print(diseno[["media_kWh", "p95_kWh", "maximo_kWh"]].sum().round(1).to_string())
+print("Energía sin cubrir en el conjunto (%):", round(100 * deficit.sum().sum() / tabla.sum().sum(), 2))
+
+# Guardamos la tabla completa
+diseno.to_csv(CARPETA_SALIDA + "/energia_diseno_estaciones.csv", index_label="estacion_id")
