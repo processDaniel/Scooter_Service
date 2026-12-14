@@ -2,8 +2,8 @@
   "unidades": "euros de 2025, sin IVA, por día salvo indicación",
   "tasa_descuento_real": 0.04,
   "coste_patinete_dia": {
-    "bajo": 3.1428495189771777,
-    "base": 4.175915156379743,
+    "bajo": 2.798670808412509,
+    "base": 3.1428495189771772,
     "alto": 5.026245824133073
   },
   "coste_slot_dia": {
@@ -43,8 +43,8 @@
   },
   "vidas_anios": {
     "patinete": {
-      "base": 1.0,
-      "optimista": 2.0
+      "base": 2.0,
+      "optimista": 3.0
     },
     "slot_estacion": 8,
     "fv": 25,
