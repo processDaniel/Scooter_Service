@@ -1,0 +1,96 @@
+{
+  "panel": {
+    "titulo": "Eleksol 400 W, ficha y precio aportado",
+    "url": "https://fusionenergiasolar.es/placas-solares-monocristalinas/2415-placa-solar-fotovoltaica-eleksol-400w-monocristalina-full-black.html",
+    "pdf": "https://tienda.distribucionessolares.es/attachment/download?attachment_id=6371",
+    "estado": "Dos juegos eléctricos contradictorios; diseño con envolvente conservadora y sensibilidad 390,1/400 W.",
+    "consulta": "2026-12-15",
+    "archivo": "data/external/fase3/panel.pdf",
+    "sha256": "5b0380263e65ec8fb9ae0a58c1f6d01e0568b4abfe773071c1668f5b840870e6",
+    "estado_archivo": "PDF descargado"
+  },
+  "bateria": {
+    "titulo": "BeeBattery Home, ficha del fabricante",
+    "url": "https://beeplanetfactory.com/wp-content/uploads/2019/11/BeeBatteryHome_digital.pdf#page=5",
+    "estado": "4 kWh documentados; ampliaciones 8/12 kWh aportadas y corroboradas en catálogo Gabyl.",
+    "consulta": "2026-12-15",
+    "estado_archivo": "HTTP 404; referencia consultada mediante buscador/web, sin copia local"
+  },
+  "bateria_catalogo": {
+    "titulo": "Gabyl, tarifa de renovables mayo 2024, p.45",
+    "url": "https://www.gabyl.com/wp-content/uploads/2024/05/Gabyl_WEB_Tarifa-EnergiasRenovables_MASTER_MAYO_2024.pdf#page=45",
+    "estado": "4/8/12 kWh, 4/5/5 kW, LMO, 90 V; precio a consultar, no cotización numérica.",
+    "consulta": "2026-12-15"
+  },
+  "inversor": {
+    "titulo": "Ingeteam INGECON SUN STORAGE 1Play TL M, ficha revisión 80 V MPPT",
+    "url": "https://autosolar.es/pdf/Ingeteam-Ingecon-Sun-Storage-1Play-TL-M.pdf",
+    "estado": "3TL M: 3 kW, batería 40–460 V, MPPT 80–480 V, máximo 550 V, 13,5 A/MPPT, 18 A Isc, standby <10 W.",
+    "consulta": "2026-12-15",
+    "archivo": "data/external/fase3/inversor.pdf",
+    "sha256": "47acb1166ce5529fa1188567ed297d295fa78112a9f7a0ba207595607c1d1a28",
+    "estado_archivo": "PDF descargado"
+  },
+  "compatibilidad": {
+    "titulo": "Ingeteam, baterías aprobadas, ABH2010IMB09_N, 01/09/2025, p.7",
+    "url": "https://www.ingeras.es/archive/manuals/ABH2010/IMB09/ABH2010IMB09_N.pdf",
+    "estado": "BeeBattery Home 4/8/12, batería V1.0, firmware inversor ABH1007_B.",
+    "consulta": "2026-12-15",
+    "archivo": "data/external/fase3/compatibilidad.pdf",
+    "sha256": "ddaf7b739bd9ab3586a43c2450daec822f3e4f9360cf7b0b4fb26bf01dca9113",
+    "estado_archivo": "PDF descargado"
+  },
+  "precio_inversor": {
+    "titulo": "Efecto Solar, SKU 3200070",
+    "url": "https://efectosolar.es/etiqueta-producto/1play-3tl-m/",
+    "estado": "Precio publicado 1649,96 EUR impuestos incluidos; catálogo, stock no confirmado.",
+    "consulta": "2026-12-15"
+  },
+  "cargador_electrico": {
+    "titulo": "Certificado Modiary BC238360020 / BC257360020, en manual KAMA, p.81",
+    "url": "https://www.kamafritid.no/Image/GetDocument/en/919/t33-110a_manual_se_no_low.pdf#page=81",
+    "estado": "Entrada 100–240 VAC, salida 42 V/2 A, IP20. No documenta curva de eficiencia ni protocolo SOC de Lime.",
+    "consulta": "2026-12-15"
+  },
+  "cargador_lime": {
+    "titulo": "Especificaciones de cargador Lime Gen 3, fuente secundaria",
+    "url": "https://limejuicer.tistory.com/2521",
+    "estado": "Corrobora 42 V/2 A para Gen 3; no constituye homologación del fabricante para una estación nueva.",
+    "consulta": "2026-12-15"
+  },
+  "precio_cargador": {
+    "titulo": "escootervision, cargador compatible Lime-S, SKU Z0225",
+    "url": "https://escootervision.eu/en/products/lime-lime-s-ladegerat-premium-42v-2a-dc-8mm-stecker-aftermarket",
+    "estado": "29,99 EUR IVA incluido, conector 8 mm. Referencia de precio de sustituto; validar conector/BMS del vehículo concreto.",
+    "consulta": "2026-12-15"
+  },
+  "pvgis": {
+    "titulo": "JRC PVGIS: datos horarios",
+    "url": "https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis/using-pvgis-5/pvgis-5-tools/hourly-radiation_en",
+    "api": "https://re.jrc.ec.europa.eu/api/v5_3/seriescalc",
+    "estado": "ERA5 2021, potencia modelada de sistema de 1 kWp, 14 % de pérdidas; no medición in situ.",
+    "consulta": "2026-12-15"
+  },
+  "pvwatts": {
+    "titulo": "PVWatts V8, referencia climática de contraste",
+    "url": "https://developer.nlr.gov/docs/solar/pvwatts/v8/",
+    "estado": "Se conservan las cuatro series climáticas previas como sensibilidad de fuente.",
+    "consulta": "2026-12-15"
+  },
+  "tarifa_red": {
+    "titulo": "e-distribuzione, BTA1–BTA5, año 2026",
+    "url": "https://www.e-distribuzione.it/content/dam/e-distribuzione/a-chi-ci-rivolgiamo/venditori/2026/BTA1_2_3_4_5.pdf",
+    "estado": "BTA1: fijo 27,194 EUR/año, potencia 32,9297 EUR/kW/año, variable 0,01258 EUR/kWh; sin impuestos ni cargos de sistema.",
+    "consulta": "2026-12-15",
+    "archivo": "data/external/fase3/tarifa_red.pdf",
+    "sha256": "ea5004c94279fb39bbb552d10cd0d9cf57c2bdf44cdfa6defa53e1eff652690b",
+    "estado_archivo": "PDF descargado"
+  },
+  "tarifa_completa": {
+    "titulo": "Magis, STG microempresas, febrero 2026, pp.12–15",
+    "url": "https://www.magisenergia.it/file/16547-2026-1t-servizio-tutele-graduali-microimprese-feb-2026.pdf",
+    "estado": "Referencia para cargos de sistema, pérdidas y comercialización. No se presupone elegibilidad ni contrato real de la estación.",
+    "consulta": "2026-12-15",
+    "estado_archivo": "HTTP 200; referencia consultada mediante buscador/web, sin copia local"
+  }
+}

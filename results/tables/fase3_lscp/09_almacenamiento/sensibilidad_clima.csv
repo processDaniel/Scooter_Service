@@ -1,0 +1,7 @@
+horario,paneles,bateria_kWh,escenario,autonomia_energia_pct,tiempo_sin_red_pct,cumple_robusta_95,coste_comparado_EUR_anual
+noche,4,4.0,produccion_menos25,100.0,100.0,True,1029.66386240692
+noche,4,4.0,capacidad_SoH70,100.0,100.0,True,1029.66386240692
+noche,4,4.0,climatologia_PVWatts,100.0,100.0,True,1029.66386240692
+noche,4,4.0,nominal_390W,100.0,100.0,True,1029.66386240692
+noche,4,4.0,48h_peor_ventana,99.9283644846125,99.97767857142857,True,1029.66386240692
+noche,4,4.0,combinado_25_SoH70_48h,95.78022682595049,97.59920634920634,True,1029.66386240692

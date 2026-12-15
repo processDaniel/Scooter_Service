@@ -1,0 +1,6 @@
+{
+  "data/processed/viajes_validos.csv": "d8b76452e73911e5d45f60548654c159f660a76ac28cda024eb3316b99c0c868",
+  "data/processed/costes.json": "5fff1ca7a0adc1f527df906573da6a543b914513cba9052f1ccf68c8c76c672a",
+  "data/external/precio_electricidad_italia_feb2026.csv": "adcf92f74d5110645f65a44e79c899cf697fb3abef8eecf37101f9d660840bbd",
+  "G02-P3_code/3_estaciones/carga.py": "58b6c850fde438569bffaf2f4335c57a2b18ef2f67cdb36c74226ce2a09047fd"
+}

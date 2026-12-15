@@ -1,0 +1,4 @@
+horario,demanda_recarga_control_kWh,paneles_balance_energia_sin_aux_inversor,minimo_modulos_compatibles,aviso
+noche,13.803096375148336,1,4,"El cociente energético no sustituye al MPPT, el encaje ni el balance temporal."
+solar,13.412852580658335,1,4,"El cociente energético no sustituye al MPPT, el encaje ni el balance temporal."
+mixto,18.347855099015003,1,4,"El cociente energético no sustituye al MPPT, el encaje ni el balance temporal."

@@ -1,0 +1,25 @@
+{
+  "inclinacion_grados": 60,
+  "azimut_grados": 180,
+  "perdidas_sistema_pct": 14,
+  "panel_W": 400,
+  "panel_m2": 1.783152,
+  "fuente_principal": "PVGIS 5.3 ERA5, año 2021, potencia modelada; no medida in situ",
+  "fuente_contraste": "PVWatts International, Roma-Ciampino; climatología de referencia",
+  "coordenadas_consulta": [
+    41.90127,
+    12.501187
+  ],
+  "paneles_compatibles": [
+    0,
+    4
+  ],
+  "objetivo_autonomia_pct": 95,
+  "temperatura_celda_envolvente_C": [
+    -10,
+    70
+  ],
+  "MPPT_min_V": 80,
+  "beta_Vmp_hipotesis_pct_C": -0.5,
+  "nota": "La ficha solo publica beta de Voc. La envolvente Vmp es hipótesis conservadora; se ensaya también el nominal 390,1 W."
+}

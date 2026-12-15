@@ -1,0 +1,139 @@
+{
+  "panel": {
+    "modelo": "Eleksol PSFM-ELEK400BLACK",
+    "potencia_W": 400,
+    "largo_m": 1.708,
+    "ancho_m": 1.044,
+    "peso_kg": 18,
+    "vmp_min_V": 33.4,
+    "vmp_max_V": 36.1,
+    "voc_max_V": 42.1,
+    "isc_max_A": 12.87,
+    "imp_max_A": 11.68,
+    "beta_tension_pct_C": -0.38,
+    "alfa_corriente_pct_C": 0.04,
+    "precio_IVA_EUR": 198,
+    "estado_precio": "Aportado por el usuario, 14/12/2026"
+  },
+  "bateria": {
+    "marca": "BeePlanet",
+    "modelo": "BeeBattery Home",
+    "quimica": "Li-ion LMO segunda vida",
+    "capacidades_kWh": [
+      4,
+      8,
+      12
+    ],
+    "potencias_W": [
+      4000,
+      5000,
+      5000
+    ],
+    "tension_nominal_V": 90,
+    "tension_min_V": 72,
+    "tension_max_V": 100,
+    "DoD_max": 0.9,
+    "SOC_min_operativo": 0.1,
+    "SOC_max_operativo": 0.9,
+    "temp_min_C": 5,
+    "temp_max_C": 40,
+    "IP": "43, instalación interior protegida",
+    "peso_modulo4_kg": 60,
+    "dim_modulo4_m": [
+      0.5,
+      0.75,
+      0.3
+    ],
+    "ciclos_documentados": 2000,
+    "garantia_capacidad_catalogo": "70 % SoH a 5 años o 1500 ciclos; confirmar versión y condiciones",
+    "precio_fabricante_EUR": null,
+    "precio_base_estimado_EUR_kWh": 711,
+    "precio_bajo_estimado_EUR_kWh": 259.4706377234546,
+    "vida_calendario_base_anios": 5,
+    "estado_precio": "Estimación del proyecto, NO precio BeePlanet; el catálogo requiere consulta."
+  },
+  "inversor": {
+    "modelo": "Ingeteam INGECON SUN STORAGE 1Play 3TL M",
+    "potencia_AC_W": 3000,
+    "bateria_min_V": 40,
+    "bateria_max_V": 460,
+    "corriente_bateria_max_A": 66,
+    "MPPT_min_V": 80,
+    "MPPT_max_V": 480,
+    "FV_max_V": 550,
+    "FV_corriente_max_A": 13.5,
+    "FV_Isc_max_A": 18,
+    "eficiencia_max": 0.955,
+    "euroeficiencia": 0.951,
+    "consumo_standby_limite_W": 10,
+    "consumo_modelado_W": 10,
+    "precio_IVA_EUR": 1649.96,
+    "vida_economica_anios": 10,
+    "firmware_requerido": "ABH1007_B o versión homologada posterior",
+    "estado_precio": "Referencia de catálogo, disponibilidad no confirmada"
+  },
+  "cargador": {
+    "modelo_electrico": "Modiary BC238360020 / BC257360020",
+    "referencia_precio": "Z0225 compatible Lime-S",
+    "salida_max_V": 42,
+    "salida_max_A": 2,
+    "potencia_salida_max_W": 84,
+    "rendimiento_modelado": 0.9,
+    "SOC_inicio_CV_modelado": 80,
+    "factor_potencia_final_CV_modelado": 0.5,
+    "precio_IVA_EUR": 29.99,
+    "IP": "20, instalación protegida",
+    "SOC_telemetria": "Requisito de diseño: lectura y mando por el gestor de flota/BMS. Protocolo Lime no publicado ni verificado.",
+    "estado_modelo": "Salida eléctrica documentada; eficiencia y curva CC–CV son hipótesis con sensibilidad."
+  },
+  "estacion": {
+    "id": "E0004",
+    "lat": 41.90127,
+    "lon": 12.501187,
+    "marquesina_ancho_m": 4,
+    "marquesina_fondo_m": 2.7,
+    "superficie_util_m2": 10.808,
+    "separacion_modulos_m": 0.02,
+    "altura_borde_bajo_m": 2.4,
+    "envolvente_Tcelda_min_C": -10,
+    "envolvente_Tcelda_max_C": 70,
+    "armario_exterior_m": [
+      1,
+      1,
+      0.5
+    ],
+    "aislamiento_espesor_m": 0.04,
+    "UA_modelado_W_K": 3,
+    "BMS_modelado_W": 1,
+    "auxiliares_control_W": 2,
+    "estado": "Geometría de proyecto verificable en planos, no levantamiento del emplazamiento. Armario protegido y acondicionado necesario por la ficha interior.",
+    "altura_max_proyecto_m": 4.5
+  },
+  "tarifa": {
+    "referencia": "BTA1/STG febrero 2026, escenario neto de impuestos",
+    "factor_perdidas": 1.1,
+    "adicional_EUR_kWh": 0.1091182,
+    "fijo_red_EUR_anio": 43.8404,
+    "potencia_EUR_kW_anio": 49.9937,
+    "comercializacion_EUR_anio": 28.9511,
+    "contrato_kW": 1.5,
+    "precios_horarios": "CSV del usuario, proxy mayorista Italia Norte, mapeado por día de semana/hora",
+    "nueva_acometida_EUR": [
+      0,
+      500,
+      1500,
+      3000,
+      6000
+    ]
+  },
+  "supuestos": {
+    "IVA_homogeneizacion": 0.21,
+    "descuento": 0.04,
+    "eta_carga_estacion": 0.95,
+    "eta_descarga_estacion": 0.95,
+    "coste_instalacion_FV_EUR": 500,
+    "coste_armario_acondicionado_EUR": 600,
+    "coste_distribucion_control_por_conector_EUR": 25,
+    "estado": "Precios no publicados y eficiencias incompletas se modelan como hipótesis; no se atribuyen al fabricante."
+  }
+}
