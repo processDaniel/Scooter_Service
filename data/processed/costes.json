@@ -2,9 +2,9 @@
   "unidades": "euros de 2025, sin IVA, por día salvo indicación",
   "tasa_descuento_real": 0.04,
   "coste_patinete_dia": {
-    "bajo": 2.798670808412509,
-    "base": 3.1428495189771772,
-    "alto": 5.026245824133073
+    "bajo": 1.7691560344579245,
+    "base": 2.6482547478943688,
+    "alto": 4.531651053050265
   },
   "coste_slot_dia": {
     "bajo": 0.4916104154440822,
@@ -51,13 +51,47 @@
     "bateria": 10
   },
   "om": {
-    "patinete_mes": 62.91569653905462,
+    "patinete_mes": {
+      "bajo": 31.60128883126934,
+      "alto": 47.871772251952514
+    },
     "infra_fraccion_capex_anual": {
       "bajo": 0.02,
       "base": 0.05,
       "alto": 0.1
     },
-    "fv_eur_kw_anio": 10.466021455769681
+    "fv_eur_kw_anio": 10.466021455769681,
+    "patinete_mes_desglose": {
+      "alto": {
+        "seguro_rc": 2.4886729139605372,
+        "mecanicos": 7.372699743008315,
+        "atencion_cliente": 2.4694327536173124,
+        "conectividad_sim": 3.0,
+        "piezas": 25.09586131724911,
+        "vandalismo_robo": 7.4451055241172375
+      },
+      "bajo": {
+        "seguro_rc": 2.4886729139605372,
+        "mecanicos": 7.372699743008315,
+        "atencion_cliente": 2.4694327536173124,
+        "conectividad_sim": 3.0,
+        "piezas": 12.547930658624555,
+        "vandalismo_robo": 3.7225527620586187
+      },
+      "fuente": "Abt y Krauss (2025), Fraunhofer ISI, tabla 4; euros de 2025 sin IVA",
+      "notas": {
+        "conectividad_sim": "Supuesto: solo la SIM y los datos. El modulo IoT va en el precio del patinete y la plataforma es la app propia de empresa_anual.app",
+        "piezas": "Bajo = mitad del estudio, por el poco uso (unos 3 km/dia por patinete)",
+        "vandalismo_robo": "Bajo = mitad del estudio, por ir anclado en estacion",
+        "mecanicos": "1 por 375 patinetes, sueldo ajustado a Italia"
+      },
+      "quitado_del_estudio": {
+        "telematica_software_alquiler": 15.057516790349469,
+        "almacen_taller": 2.986407496752644,
+        "motivo": "La plataforma se solapa con la app propia (empresa_anual.app) y el almacen con la nave alquilada"
+      },
+      "original_estudio_total": 62.91569653905462
+    }
   },
   "suelo": {
     "canon_eur_m2_anio": 70.0,
@@ -78,5 +112,10 @@
     "gestion_por_persona": 54382.06970509383,
     "marketing_frac_ingresos": 0.091,
     "pago_frac_ingresos": 0.02
+  },
+  "coste_patinete_dia_escenarios": {
+    "bajo": "Vida 3 anios, O&M bajo",
+    "base": "Vida 2 anios, O&M alto",
+    "alto": "Precio Levy, vida 1 anio, O&M alto"
   }
 }
