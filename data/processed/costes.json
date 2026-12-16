@@ -1,0 +1,121 @@
+{
+  "unidades": "euros de 2025, sin IVA, por día salvo indicación",
+  "tasa_descuento_real": 0.04,
+  "coste_patinete_dia": {
+    "bajo": 1.7691560344579245,
+    "base": 2.6482547478943688,
+    "alto": 4.531651053050265
+  },
+  "coste_slot_dia": {
+    "bajo": 0.4916104154440822,
+    "base": 0.6244594190974827,
+    "alto": 0.9640797821915733
+  },
+  "coste_estacion_fijo_dia": {
+    "bajo": 1.0103218460664312,
+    "base": 4.007577155266817,
+    "alto": 22.665500882876582
+  },
+  "coste_movimiento_redistribucion": {
+    "bajo": 3.2559451785592257,
+    "base": 5.42657529759871,
+    "alto": 8.139862946398065
+  },
+  "coste_viaje_rechazado": 2.249865661751604,
+  "capex": {
+    "patinete": 739.6352630864926,
+    "patinete_alto": 1038.0686224422295,
+    "slot": {
+      "bajo": 619.4782913124984,
+      "base": 774.347864140623,
+      "alto": 1125.0
+    },
+    "estacion_fija": {
+      "bajo": 1402.6085434375082,
+      "base": 6850.107687588226,
+      "alto": 33454.79075477054
+    },
+    "fv_eur_kwp": 1295.4545454545455,
+    "bateria_eur_kwh": {
+      "bajo": 259.4706377234546,
+      "base": 711.0
+    }
+  },
+  "vidas_anios": {
+    "patinete": {
+      "base": 2.0,
+      "optimista": 3.0
+    },
+    "slot_estacion": 8,
+    "fv": 25,
+    "bateria": 10
+  },
+  "om": {
+    "patinete_mes": {
+      "bajo": 31.60128883126934,
+      "alto": 47.871772251952514
+    },
+    "infra_fraccion_capex_anual": {
+      "bajo": 0.02,
+      "base": 0.05,
+      "alto": 0.1
+    },
+    "fv_eur_kw_anio": 10.466021455769681,
+    "patinete_mes_desglose": {
+      "alto": {
+        "seguro_rc": 2.4886729139605372,
+        "mecanicos": 7.372699743008315,
+        "atencion_cliente": 2.4694327536173124,
+        "conectividad_sim": 3.0,
+        "piezas": 25.09586131724911,
+        "vandalismo_robo": 7.4451055241172375
+      },
+      "bajo": {
+        "seguro_rc": 2.4886729139605372,
+        "mecanicos": 7.372699743008315,
+        "atencion_cliente": 2.4694327536173124,
+        "conectividad_sim": 3.0,
+        "piezas": 12.547930658624555,
+        "vandalismo_robo": 3.7225527620586187
+      },
+      "fuente": "Abt y Krauss (2025), Fraunhofer ISI, tabla 4; euros de 2025 sin IVA",
+      "notas": {
+        "conectividad_sim": "Supuesto: solo la SIM y los datos. El modulo IoT va en el precio del patinete y la plataforma es la app propia de empresa_anual.app",
+        "piezas": "Bajo = mitad del estudio, por el poco uso (unos 3 km/dia por patinete)",
+        "vandalismo_robo": "Bajo = mitad del estudio, por ir anclado en estacion",
+        "mecanicos": "1 por 375 patinetes, sueldo ajustado a Italia"
+      },
+      "quitado_del_estudio": {
+        "telematica_software_alquiler": 15.057516790349469,
+        "almacen_taller": 2.986407496752644,
+        "motivo": "La plataforma se solapa con la app propia (empresa_anual.app) y el almacen con la nave alquilada"
+      },
+      "original_estudio_total": 62.91569653905462
+    }
+  },
+  "suelo": {
+    "canon_eur_m2_anio": 70.0,
+    "m2_slot": 1.1199999999999999,
+    "m2_fijo_estacion": 2.0
+  },
+  "redistribucion": {
+    "cuadrilla_eur_h": 32.55945178559226,
+    "movimientos_h": {
+      "bajo": 10,
+      "base": 6,
+      "alto": 4
+    }
+  },
+  "empresa_anual": {
+    "app": 219985.391479843,
+    "web": 14746.047036368824,
+    "gestion_por_persona": 54382.06970509383,
+    "marketing_frac_ingresos": 0.091,
+    "pago_frac_ingresos": 0.02
+  },
+  "coste_patinete_dia_escenarios": {
+    "bajo": "Vida 3 anios, O&M bajo",
+    "base": "Vida 2 anios, O&M alto",
+    "alto": "Precio Levy, vida 1 anio, O&M alto"
+  }
+}

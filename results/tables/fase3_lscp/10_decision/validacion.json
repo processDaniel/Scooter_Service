@@ -1,0 +1,32 @@
+{
+  "07_carga_estaciones.ipynb": {
+    "celdas_codigo": 8,
+    "ejecutado_sin_errores": true
+  },
+  "08_dimensionamiento_fotovoltaico.ipynb": {
+    "celdas_codigo": 4,
+    "ejecutado_sin_errores": true
+  },
+  "09_dimensionamiento_bateria_apoyo.ipynb": {
+    "celdas_codigo": 4,
+    "ejecutado_sin_errores": true
+  },
+  "10_decision_estacion_recarga.ipynb": {
+    "celdas_codigo": 4,
+    "ejecutado_sin_errores": true
+  },
+  "auditoria_movilidad_pct": 100,
+  "pruebas_unitarias_superadas_en_cierre": 25,
+  "politicas_iniciales": 30,
+  "combinaciones_comerciales": 15,
+  "minutos_por_perfil": 40320,
+  "tramos_SOC": 8563,
+  "ventanas_48h_evaluadas": 486,
+  "residuo_max_flota_kWh": 9.62777473993981e-05,
+  "residuo_max_almacenamiento_Wh": 4.0017766878008836e-11,
+  "compatibilidad_y_geometria_comprobadas": true,
+  "objetivo_robusto_superado": true,
+  "fuentes_y_codigo_SHA256": true,
+  "PDF_y_enlaces_locales_correctos": true,
+  "alcance": "Validación del estudio simulado y sus artefactos, no certificación física."
+}

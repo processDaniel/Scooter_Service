@@ -1,0 +1,19 @@
+{
+  "data/processed/viajes_validos.csv": "d8b76452e73911e5d45f60548654c159f660a76ac28cda024eb3316b99c0c868",
+  "data/processed/costes.json": "5fff1ca7a0adc1f527df906573da6a543b914513cba9052f1ccf68c8c76c672a",
+  "data/external/precio_electricidad_italia_feb2026.csv": "adcf92f74d5110645f65a44e79c899cf697fb3abef8eecf37101f9d660840bbd",
+  "data/external/fase3/equipos.json": "58318ac11d09b17fba637814c02c56d7180a6804e010f45402ed1d32e240e2e1",
+  "data/external/fase3/fuentes.json": "f3840992bd04268d747cf4a4e9a2f270338ad15aa2b30a71a3b10786999082e1",
+  "data/external/fase3/pvgis_roma_2021_tilt15.json": "1adec302813502cba94fa74034ef2c208e6c45cd4a16dabd0ee2169ee7a22bb8",
+  "data/external/fase3/pvgis_roma_2021_tilt30.json": "408471c378d7edc0b027d6650e8567f4d25fcd6c469df7c7c795958200f78025",
+  "data/external/fase3/pvgis_roma_2021_tilt45.json": "7b570901105e43e83f64ceaea0c5e8e251da5863492a3d05889ad8544aa2c4b6",
+  "data/external/fase3/pvgis_roma_2021_tilt60.json": "177a183a5ae9fb4407733a2d4854b837cf920d456bcd4b2a0190bec23c9cfdee",
+  "G02-P3_code/3_estaciones/carga.py": "8010de7e46a450cfffa2741bc8227252206713cbb13bf7fcbba9a4ac8f40d092",
+  "G02-P3_code/3_estaciones/energia.py": "206b0baed196b555d805681763c2cfb003d3e8402bfecc57974beb3cb08e2554",
+  "G02-P3_code/3_estaciones/equipos.py": "de840a8dd0989c309a6bf9f6426c45489ec74675faee58432db3c12aed53dced",
+  "G02-P3_code/3_estaciones/estudio.py": "35e0ae26632f3195c380ad97ce475d29d1a193047093e44862f026ea5cb7c0c7",
+  "G02-P3_code/3_estaciones/informe.py": "59886d12a0ae8010c2e8b7b26f9779b1a295ac180b7879deb81f8fe6b7c4531f",
+  "G02-P3_code/3_estaciones/test_carga.py": "f7a2a2e54fc0b085064c67f6ca8d8ebf596ecf10ad5ee7295745e47b0aa1853e",
+  "G02-P3_code/3_estaciones/test_energia.py": "f8b115e581a8ede44493824e8597b5527d7555896e5857381d66bc32a04d9d9b",
+  "G02-P3_code/3_estaciones/test_equipos.py": "c9b8bcf1c37e55da91b98272e652c8d76c9e7d42d1694ab7500c190d8fe2693e"
+}

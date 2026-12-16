@@ -83,7 +83,7 @@ El modelo de patinete utilizado como referencia para el modelado físico y energ
 | **Suspensión y freno** | Suspensión delantera / Freno de tambor delantero |
 
 ### 3. Infraestructura y Generación Fotovoltaica
-Para el cálculo del recurso solar y dimensionamiento de las instalaciones fotovoltaicas en cada estación (inspiradas en estaciones solares urbanas tipo *Solum*), se emplea la herramienta **PVWatts® Calculator** del *National Renewable Energy Laboratory (NREL)*:
+El cierre de la fase 3 utiliza **PVGIS ERA5 2021** para el recurso solar del año del piloto y conserva **PVWatts® Calculator** como contraste climático. La producción se modela en una estación concreta; no se presenta como una medida de irradiancia en la marquesina. La referencia PVWatts mantiene:
 * **Parámetros de entrada:** Ubicación geográfica de las estaciones en Roma, potencia DC del sistema ($\text{kW}_{\text{dc}}$), tipo de módulo, tipo de montaje (fijo), pérdidas del sistema (por defecto $\approx 14.08\%$), inclinación (*Tilt*) y acimut (*Azimuth*).
 * **Datos de salida:** Series temporales horarias (`pvwatts_hourly`) de irradiancia en el plano del panel, temperatura ambiente/celda y potencia AC generada ($\text{W}$), permitiendo realizar el balance energético horario frente a la demanda de carga de los patinetes.
 
@@ -97,8 +97,11 @@ La estructura de trabajo conserva las carpetas de código y el nombre de la memo
 ├── G02-P3.pdf                 # Memoria técnica final (pendiente de elaborar)
 ├── G02-P3_code/               # Código reutilizable; se implementará por fases
 │   ├── 1_movilidad/
-│   │   ├── 02_ubicacion_estaciones.ipynb # Propuesta mediante hexágonos adaptativos
-│   │   ├── 03_dimensionamiento_slots.ipynb # Inventario, capacidad, coste y servicio
+│   │   ├── movilidad.md       # Decisiones de ubicación y dimensionamiento (LSCP)
+│   │   ├── 02_ubicacion_lscp.ipynb # Estaciones por cobertura a pie (LSCP, R = 300 m)
+│   │   ├── 03_dimensionamiento_slots_lscp.ipynb # Slots, flota y servicio, con y sin redistribución
+│   │   ├── cobertura.py       # Algoritmo LSCP voraz y asignación de viajes
+│   │   ├── test_cobertura.py  # Comprobaciones del LSCP
 │   │   ├── hexagonos.py       # Agregación H3, nodos y asignación de estaciones
 │   │   ├── slots.py           # Simulación continua y reserva de anclajes en destino
 │   │   ├── test_hexagonos.py  # Comprobaciones del algoritmo espacial
@@ -128,7 +131,7 @@ La estructura de trabajo conserva las carpetas de código y el nombre de la memo
 
 ## Reproducibilidad
 
-El objetivo es poder regenerar las métricas, tablas y gráficas de la memoria (`G02-P3.pdf`). Actualmente están implementados el EDA, la propuesta de estaciones mediante hexágonos adaptativos y el dimensionamiento de anclajes e inventario mediante una simulación de movilidad. El consumo y el dimensionamiento energético se desarrollarán después.
+El objetivo es poder regenerar las métricas, tablas y gráficas de la memoria (`G02-P3.pdf`). Están implementados el EDA, la ubicación y el dimensionamiento de movilidad LSCP, el consumo por viaje y estación y la fase 3 de demanda de recarga, fotovoltaica, almacenamiento y comparación económica. El diseño concreto de referencia es E0004. Los equipos y límites del cierre se documentan en `G02-P3_code/3_estaciones/estaciones.md`.
 
 1. **Clonar el repositorio:**
    ```bash
@@ -144,13 +147,16 @@ El objetivo es poder regenerar las métricas, tablas y gráficas de la memoria (
    Para ejecutar el notebook, utilizar un editor o una instalación de Jupyter con un kernel de Python que tenga estas dependencias. Si el editor solicita `ipykernel`, instalarlo en ese entorno.
 3. **Preparar los datos:** El CSV original está en `data/raw/rome_u_journeys.csv` y las estaciones de metro en `data/external/metro_roma.csv`. Las futuras exportaciones de PVWatts se guardarán también en `data/external/`. Los archivos originales se conservan sin modificaciones.
 4. **Ejecutar el EDA:** Abrir `notebooks/01_eda_movilidad.ipynb` y ejecutar sus celdas en orden. El notebook localiza la raíz del repositorio por sí mismo, así que funciona tanto desde la raíz como desde `notebooks/`. Incluye limpieza, demanda, uso de la flota, mapas y una malla H3 de resolución fija (`HEX_RESOLUCION`). La limpieza exporta los viajes validados y su procedencia a `data/processed/`. Con `GUARDAR_HTML = True`, sus mapas se guardan en `data/external/mapas/`.
-5. **Proponer estaciones:** Abrir `G02-P3_code/1_movilidad/02_ubicacion_estaciones.ipynb` y ejecutar en orden. Verifica la procedencia de los viajes del EDA, construye los nodos y genera hexágonos de tamaños variables, una estación candidata por grupo, métricas de acceso, comparación de umbrales y flujos O-D entre estaciones. Funciona también al ejecutarlo desde su propia carpeta. Con `GUARDAR_RESULTADOS = True`, guarda tablas y geometrías en `results/tables/ubicacion_estaciones/`, figuras en `results/figures/ubicacion_estaciones/` y el mapa `results/maps/estaciones_hexagonos_adaptativos.html`.
-6. **Dimensionar anclajes e inventario:** Ejecutar `G02-P3_code/1_movilidad/03_dimensionamiento_slots.ipynb`. Consume las estaciones y viajes asignados del notebook 02 y conserva sus coordenadas. Calcula la referencia para atender todos los viajes, compara diseños por coste relativo y servicio, simula el inventario sin reinicios diarios y evalúa validación temporal, indisponibilidad tras las llegadas y pruebas de tensión. Las tablas se guardan en `results/tables/dimensionamiento_slots/` y las figuras en `results/figures/dimensionamiento_slots/`. El mapa final limpio se guarda en `results/maps/estaciones_slots.html`: cada estación muestra sus slots al pasar el cursor o pulsarla y puede buscarse por identificador.
-7. **Desarrollar las fases siguientes:** *Consumo $\rightarrow$ Estado de carga y potencia de recarga $\rightarrow$ Dimensionamiento FV y baterías*. Revisar las capacidades y la flota cuando se incorporen las restricciones energéticas.
+5. **Proponer estaciones:** Abrir `G02-P3_code/1_movilidad/02_ubicacion_lscp.ipynb` y ejecutar en orden. Elige el menor número de estaciones para que el 90 % de los orígenes y destinos tenga una a menos de R metros a pie (R = 300 m, con 200 y 400 m como sensibilidad) y lo compara con la propuesta de hexágonos de la rama `daniel-naval`, cuyos resultados se conservan en `results/tables/ubicacion_estaciones/`. Guarda las tablas en `results/tables/ubicacion_estaciones_lscp/` y el mapa `results/maps/estaciones_lscp.html`. Las decisiones están explicadas en `G02-P3_code/1_movilidad/movilidad.md`.
+6. **Dimensionar anclajes e inventario:** Ejecutar `G02-P3_code/1_movilidad/03_dimensionamiento_slots_lscp.ipynb`. Consume las estaciones y viajes asignados del notebook 02 LSCP y conserva sus coordenadas. Calcula la referencia para atender todos los viajes, compara diseños por coste relativo y servicio, simula el inventario sin reinicios diarios y evalúa validación temporal, indisponibilidad tras las llegadas y pruebas de tensión. Al final añade un escenario con redistribución nocturna diaria y los ingresos perdidos por viajes no atendidos. Las tablas se guardan en `results/tables/dimensionamiento_slots_lscp/` y las figuras en `results/figures/dimensionamiento_slots_lscp/`. El mapa final limpio se guarda en `results/maps/estaciones_slots_lscp.html`: cada estación muestra sus slots al pasar el cursor o pulsarla y puede buscarse por identificador.
+7. **Consumo y batería:** ejecutar `G02-P3_code/2_consumo/04_consumo_viajes.ipynb`, `05_consumo_estaciones_lscp.ipynb` y `06_bateria_patinetes.ipynb`. El 06 sigue identificadores del piloto; la identidad y batería de la flota dimensionada se integran en la fase 3. Véase [consumo.md](G02-P3_code/2_consumo/consumo.md).
+8. **Estaciones de recarga:** ejecutar en `G02-P3_code/3_estaciones/` los notebooks `07_carga_estaciones.ipynb`, `08_dimensionamiento_fotovoltaico.ipynb`, `09_dimensionamiento_bateria_apoyo.ipynb` y `10_decision_estacion_recarga.ipynb`. Usan LSCP, solar modelada de 2021, equipos comerciales de referencia y el CSV de precios aportado. Los resultados se guardan en `results/tables/fase3_lscp/`. La memoria está en [estaciones.md](G02-P3_code/3_estaciones/estaciones.md), las figuras en `results/figures/fase3_lscp/` y el capítulo PDF en `results/reports/fase3_estaciones.pdf`. La conclusión económica es condicional a la conexión y a las hipótesis de presupuesto; no equivale a certificar una instalación construida.
+
+Para regenerar figuras y capítulo a partir de las tablas: `python G02-P3_code/3_estaciones/informe.py`. Para comprobar los modelos de fase 3: `python -m unittest discover -s G02-P3_code/3_estaciones -p 'test_*.py' -v`.
 
 ### Dimensionamiento de slots y servicio
 
-El notebook 03 propone una capacidad y un inventario inicial por estación. Antes de autorizar una salida se exige un patinete disponible y se reserva un anclaje de destino; una solicitud rechazada no genera una llegada posterior. No se redistribuyen vehículos ni se reinician inventarios cada día. Los viajes internos pueden reutilizar su propio slot.
+El notebook 03 propone una capacidad y un inventario inicial por estación. Antes de autorizar una salida se exige un patinete disponible y se reserva un anclaje de destino; una solicitud rechazada no genera una llegada posterior. El diseño principal no redistribuye vehículos ni reinicia inventarios cada día; la sección 16 repite el dimensionamiento con redistribución cada noche a las 3:00. Los viajes internos pueden reutilizar su propio slot.
 
 `OBJETIVO_SERVICIO_PCT`, `OBJETIVO_LOCAL_PCT` y `MIN_SOLICITUDES_LOCAL` controlan los criterios de selección. `COSTE_SLOT` y `COSTE_PATINETE` son unidades relativas, sin precios de mercado. `MODULO_SLOTS` permite respetar módulos constructivos. La búsqueda compara factores de stock y capacidad y elimina por estación los slots nunca ocupados ni reservados; es una heurística, no un óptimo global.
 

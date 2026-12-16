@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 
 from slots import (dimensionar_referencia, elegir_diseno, explorar_disenos,
-                   preparar_eventos, simular)
+                   instantes_redistribucion, preparar_eventos, simular)
 
 
 def viajes(filas):
@@ -84,6 +84,36 @@ class SlotsTest(unittest.TestCase):
         plan = preparar_eventos(viajes([("A", "B", 0, 10), ("A", "B", 86400, 86410)]), ["A", "B"])
         r = simular(plan, diseno(["A", "B"], [1, 2], [1, 0]))
         self.assertEqual(r["estados"].tolist(), [1, 2])
+
+    def test_redistribucion_nocturna_devuelve_el_inventario(self):
+        dia = 86400
+        v = viajes([("A", "B", 36000, 36600), ("A", "B", dia + 36000, dia + 36600),
+                    ("A", "B", 2 * dia + 36000, 2 * dia + 36600)])
+        plan = preparar_eventos(v, ["A", "B"])
+        noches = instantes_redistribucion(plan, cada_dias=1, hora=3)
+        self.assertEqual(len(noches), 2)
+        d = diseno(["A", "B"], [1, 3], [1, 0])
+        self.assertEqual(simular(plan, d)["estados"].tolist(), [1, 2, 2])
+        r = simular(plan, d, registrar_estaciones=["A", "B"], redistribuciones=noches)
+        self.assertEqual(r["estados"].tolist(), [1, 1, 1])
+        self.assertEqual(r["resumen"]["patinetes_redistribuidos"], 2)
+        self.assertEqual(r["por_estacion"].patinetes_finales.sum(), 1)
+        traza = r["traza"]
+        self.assertTrue((traza.ocupados + traza.reservados <= traza.slots).all())
+        ref = dimensionar_referencia(plan, noches).set_index("estacion_id")
+        self.assertEqual(ref.loc["A", "patinetes_iniciales_min"], 1)
+        self.assertEqual(ref.loc["A", "balance_final"], -3)
+        self.assertEqual(dimensionar_referencia(plan).set_index("estacion_id")
+                         .loc["A", "patinetes_iniciales_min"], 3)
+
+    def test_redistribucion_no_mueve_patinetes_en_transito_ni_llena_de_mas(self):
+        dia = 86400
+        v = viajes([("A", "B", dia - 600, dia + 4 * 3600), ("B", "A", dia + 5 * 3600, dia + 5 * 3600 + 60)])
+        plan = preparar_eventos(v, ["A", "B"])
+        noches = instantes_redistribucion(plan, cada_dias=1, hora=3)
+        r = simular(plan, diseno(["A", "B"], [1, 1], [1, 0]), redistribuciones=noches)
+        self.assertEqual(r["resumen"]["patinetes_redistribuidos"], 0)
+        self.assertEqual(r["estados"].tolist(), [1, 1])
 
     def test_seleccion_cumple_servicio_y_modulos(self):
         plan = preparar_eventos(viajes([("A", "B", 0, 10), ("B", "A", 20, 30)]), ["A", "B"])

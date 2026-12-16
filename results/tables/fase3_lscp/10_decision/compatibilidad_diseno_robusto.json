@@ -1,0 +1,22 @@
+{
+  "paneles": 4,
+  "bateria_kWh": 4.0,
+  "modulos_serie": 4,
+  "ramas_paralelo": 1,
+  "Vmp_caliente_envolvente_V": 103.53999999999999,
+  "Voc_frio_envolvente_V": 190.7972,
+  "Isc_caliente_A": 13.101659999999999,
+  "superficie_paneles_m2": 7.132608,
+  "peso_paneles_kg": 72,
+  "orientacion_modulos": "horizontal",
+  "columnas_modulos": 2,
+  "filas_modulos": 2,
+  "ancho_modulos_m": 3.436,
+  "fondo_proyectado_m": 1.0540000000000003,
+  "altura_borde_alto_m": 4.225581551177596,
+  "factible_geometria": true,
+  "factible_electrica": true,
+  "compatible_bateria": true,
+  "factible": true,
+  "nota": "Plano paramétrico y envolvente térmica; confirmar estructura y revisión del equipo antes de instalar."
+}

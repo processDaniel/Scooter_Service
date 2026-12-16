@@ -1,0 +1,17 @@
+{
+  "metodo": "LSCP voraz con eliminación de redundantes",
+  "estaciones": 140,
+  "nodos": 47104,
+  "parametros": {
+    "RADIO_M": 300,
+    "COBERTURA_OBJETIVO_PCT": 90,
+    "LADO_CANDIDATO_M": 50,
+    "LADO_DEMANDA_M": 10,
+    "NODOS_POR_ESTACION": null
+  },
+  "procedencia_eda": {
+    "origen": "data/raw/rome_u_journeys.csv",
+    "sha256_origen": "a2a3e147e05a6a4fc4462b991245245b3c954ac6ada3e265f0261b24cc7cf3f5",
+    "sha256_procesado": "d8b76452e73911e5d45f60548654c159f660a76ac28cda024eb3316b99c0c868"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "movilidad": "redistribucion",
+  "estacion_id": "E0004",
+  "criterio_estacion": "E0004, caso de alta demanda seleccionado en el análisis previo; se conserva como estación concreta del proyecto",
+  "lat": 41.90127,
+  "lon": 12.501187,
+  "slots": 12,
+  "patinetes_iniciales": 8,
+  "cargadores_base": 1,
+  "superficie_util_hipotesis_m2": 10.808,
+  "paneles_max_hipotesis": 6,
+  "horario_operativo": "noche",
+  "politica_operativa": "banda_50_90",
+  "auxiliares_W": 2,
+  "cargador_salida_max_W": 84,
+  "cargador_rendimiento_hipotesis": 0.9,
+  "curva_CV_hipotesis": "Inicio 80 %; potencia lineal hasta 50 % de nominal al 100 % SOC",
+  "calentamiento_dias": 56,
+  "periodo": "Febrero de 2021, evaluado tras repetir dos meses de calentamiento",
+  "nota": "La repetición comprueba continuidad; no constituye una previsión de demanda."
+}
