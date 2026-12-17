@@ -10,3 +10,8 @@ __pycache__/
 .env
 .DS_Store
 Thumbs.db
+
+# Datos privados del piloto: no subir al repositorio público
+data/raw/rome_u_journeys.csv
+rome_u_journeys.csv
+data/processed/viajes_validos.csv
